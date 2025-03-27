@@ -25,8 +25,8 @@ namespace Player
             if ((1 << other.gameObject.layer & gameLayers.foodLayer) != 0)
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
-                food.Activate();
-                PlayerFat = Mathf.Max(1, PlayerFat + 1); 
+                int addValue = food.Activate();
+                PlayerFat = Mathf.Max(1, PlayerFat + addValue); 
             }
         }
 

@@ -4,10 +4,11 @@ namespace Food
 {
     public class BadFood : MonoBehaviour,IFood
     {
-        public void Activate()
+        public int Activate()
         {
             //Maybe Animation in future 
             Destroy(gameObject);
+            return 1;
         }
     }
 }
