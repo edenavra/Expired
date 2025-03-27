@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace Box_Scripts
+namespace Ovesh
 {
     public class OveshScript : MonoBehaviour
     {
@@ -22,5 +22,6 @@ namespace Box_Scripts
                 yield return null;
             }
         }
+        
     }
 }
