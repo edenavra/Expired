@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -30,5 +31,12 @@ public class JumpingScript : MonoBehaviour
         }
     }
 
-    
+    public void OnCollisionExit2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isPlayerOnPlatform = false;
+            rb.gravityScale = 0; // Disable gravity when player exits
+        }
+    }
 }
