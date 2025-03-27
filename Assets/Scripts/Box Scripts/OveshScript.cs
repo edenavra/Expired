@@ -1,0 +1,26 @@
+﻿using System.Collections;
+using UnityEngine;
+
+namespace Box_Scripts
+{
+    public class OveshScript : MonoBehaviour
+    {
+        [SerializeField] private float moveSpeed = 2f;
+        [SerializeField] private float waitTime = 5f;
+
+        private void Start()
+        {
+            StartCoroutine(MoveAfterDelay());
+        }
+
+        private IEnumerator MoveAfterDelay()
+        {
+            yield return new WaitForSeconds(waitTime);
+            while (true)
+            {
+                transform.position += Vector3.right * (moveSpeed * Time.deltaTime);
+                yield return null;
+            }
+        }
+    }
+}
