@@ -1,15 +1,13 @@
-using DefaultNamespace;
+
 using DefaultNamespace.UI;
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-
-public class GameManager: MonoSingleton<GameManager>
+public class GameManager
 {
-    public ScreenTexts ScreenText {get; set;}
+    private static GameManager _instance;
+    public static GameManager Instance => _instance ??= new GameManager();
 
-    void Awake()
+    public ScreenTexts ScreenText { get; set; }
+    
+    private GameManager()
     {
         ScreenText = ScreenTexts.StartMessage;
     }
