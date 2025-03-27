@@ -1,4 +1,5 @@
 using System;
+using DefaultNamespace.UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -35,16 +36,16 @@ public class PlayerMovement : MonoBehaviour
              rb.linearVelocityY = 0;
         if (other.gameObject.CompareTag("DeathSpace"))
         {
-            print("Player fell into death space");
+           GameManager.Instance.ScreenText = ScreenTexts.PlayerFall;
         }
         if(other.gameObject.CompareTag("Ovesh"))
         {
-           print("Player collided with ovesh");
+            GameManager.Instance.ScreenText = ScreenTexts.OveshGotPlayer;
         }
 
         if (other.gameObject.CompareTag("Trophy"))
         {
-            print("Palyer won!");
+            GameManager.Instance.ScreenText = ScreenTexts.Victory;
         }
     }
 
