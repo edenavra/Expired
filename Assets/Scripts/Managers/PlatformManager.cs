@@ -25,7 +25,7 @@ public class PlatformManager : MonoBehaviour
     {
         gravityScale += 0.1f;
         fruitCount++;
-        foreach (Rigidbody2D platform in platforms)
+        foreach (var platform in platforms)
         {
             if (platform.gravityScale != 0)
                 platform.gravityScale = gravityScale;

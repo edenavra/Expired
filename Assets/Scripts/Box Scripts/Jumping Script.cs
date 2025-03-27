@@ -36,8 +36,6 @@ public class JumpingScript : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             isPlayerOnPlatform = false;
-            rb.linearVelocityY = 0;
-            rb.gravityScale = 0; // Disable gravity when player exits
         }
     }
 }
