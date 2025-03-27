@@ -40,5 +40,10 @@ public class PlayerMovement : MonoBehaviour
         {
            print("Player collided with ovesh");
         }
+
+        if (other.gameObject.CompareTag("Trophy"))
+        {
+            print("Palyer won!");
+        }
     }
 }
