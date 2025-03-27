@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - MovingPlatform
+  - Death space
+  - Ovesh
+  - DeathSpace
+  - Trophy
   layers:
   - Default
   - TransparentFX
