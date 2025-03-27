@@ -27,7 +27,7 @@ public class JumpingScript : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             isPlayerOnPlatform = true;
-            rb.gravityScale = 1; // Enable gravity when player collides
+            rb.gravityScale = PlatformManager.Instance.GetGravityScale(); // Enable gravity when player collides
         }
     }
 
@@ -36,6 +36,7 @@ public class JumpingScript : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             isPlayerOnPlatform = false;
+            rb.linearVelocityY = 0;
             rb.gravityScale = 0; // Disable gravity when player exits
         }
     }

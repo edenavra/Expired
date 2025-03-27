@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -32,5 +33,15 @@ public class PlayerMovement : MonoBehaviour
     {
         if(other.gameObject.CompareTag("MovingPlatform"))
              rb.linearVelocityY = 0;
+    }
+
+    public void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Fruit"))
+        {
+            moveSpeed -= 0.5f;
+            rb.gravityScale=PlatformManager.Instance.GetGravityScale();
+        }
+        
     }
 }
