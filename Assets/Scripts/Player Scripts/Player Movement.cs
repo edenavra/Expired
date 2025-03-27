@@ -33,6 +33,19 @@ public class PlayerMovement : MonoBehaviour
     {
         if(other.gameObject.CompareTag("MovingPlatform"))
              rb.linearVelocityY = 0;
+        if (other.gameObject.CompareTag("DeathSpace"))
+        {
+            print("Player fell into death space");
+        }
+        if(other.gameObject.CompareTag("Ovesh"))
+        {
+           print("Player collided with ovesh");
+        }
+
+        if (other.gameObject.CompareTag("Trophy"))
+        {
+            print("Palyer won!");
+        }
     }
 
     public void OnTriggerEnter2D(Collider2D other)
