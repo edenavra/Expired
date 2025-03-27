@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class PlatformManager : MonoSingleton<PlatformManager>
 {
-    public static PlatformManager Instance { get; private set; }
 
     [SerializeField] private Rigidbody2D[] platforms;
     private float gravityScale = 1;
