@@ -1,0 +1,27 @@
+namespace DefaultNamespace.UI
+{
+    public enum ScreenTexts
+    {
+        StartMessage,
+        OveshGotPlayer,
+        Victory,
+        PlayerIsTooFat,
+        PlayerFall,
+    }
+
+    public static class ScreenTextsExtensions
+    {
+        public static string GetText(this ScreenTexts screenText)
+        {
+            return screenText switch
+            {
+                ScreenTexts.StartMessage => "Press enter to start game!",
+                ScreenTexts.OveshGotPlayer => "Game Over! Ovesh got you! Press enter to play again",
+                ScreenTexts.Victory => "You Won! Press enter to play again",
+                ScreenTexts.PlayerIsTooFat => "Game Over! You are too fat! Press enter to play again",
+                ScreenTexts.PlayerFall => "Game Over! You slipped off! Press enter to play again", 
+                _ => ""
+            };
+        }
+    }
+}
