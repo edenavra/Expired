@@ -26,6 +26,8 @@ namespace Player
     
         private void Move()
         {
+            
+            //TODO : make a ray cast so we wont move into blocks
             Vector2 moveInput = Vector2.zero;
 
             if (Keyboard.current.leftArrowKey.isPressed)

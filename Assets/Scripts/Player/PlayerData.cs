@@ -54,6 +54,7 @@ namespace Player
 
             if ((1 << collision.gameObject.layer & gameLayers.trophyLayer) != 0)
             {
+                collision.gameObject.SetActive(false);
                 GameManager.Instance.ScreenText = ScreenTexts.Victory;
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
