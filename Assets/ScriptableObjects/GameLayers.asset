@@ -15,7 +15,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  badFoodLayer:
+  foodLayer:
     serializedVersion: 2
     m_Bits: 2048
   platformLayer:
@@ -30,3 +30,8 @@ MonoBehaviour:
   deathTriggerLayer:
     serializedVersion: 2
     m_Bits: 1024
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 4096
+  loadingSceneNumber: 0
+  gameSceneNumber: 1

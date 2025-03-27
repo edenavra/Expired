@@ -45,6 +45,7 @@ namespace Platform
 
         public void OnPlatformEnter()
         {
+            _rb.bodyType = RigidbodyType2D.Dynamic;
             //in future
         }
 

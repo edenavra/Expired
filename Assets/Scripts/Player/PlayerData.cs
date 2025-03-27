@@ -66,6 +66,7 @@ namespace Player
                 IPlatform platform = collision.gameObject.GetComponent<IPlatform>();
                 if (CurrentPlatform == platform)
                 {
+                    playerMovement.StopHorizontalMovement();
                     CurrentPlatform.OnPlatformExit();
                     CurrentPlatform = null;
                 }
