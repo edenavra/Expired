@@ -14,7 +14,7 @@ namespace Player
         [SerializeField] private int playerInitialFat;
         public IPlatform CurrentPlatform { get; private set; }
         public int PlayerFat { get; private set; }
-
+        
         public void Awake()
         {
             PlayerFat = playerInitialFat;
@@ -26,7 +26,8 @@ namespace Player
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
                 int addValue = food.Activate();
-                PlayerFat = Mathf.Max(1, PlayerFat + addValue); 
+                PlayerFat = Mathf.Clamp(PlayerFat + addValue, 1, 10);
+                Debug.Log(PlayerFat);
             }
         }
 
@@ -52,6 +53,12 @@ namespace Player
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
 
+            if ((1 << collision.gameObject.layer & gameLayers.flyLayer) != 0)
+            {
+                collision.gameObject.SetActive(false);
+                GameManager.Instance.ScreenText = ScreenTexts.FlyGotPlayer;
+                SceneManager.LoadScene(gameLayers.loadingSceneNumber);
+            }
             if ((1 << collision.gameObject.layer & gameLayers.trophyLayer) != 0)
             {
                 collision.gameObject.SetActive(false);

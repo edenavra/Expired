@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4907217083458623037}
   - component: {fileID: 4885034929283867169}
   - component: {fileID: 5817015557864010368}
-  m_Layer: 14
+  m_Layer: 6
   m_Name: OveshDrop
   m_TagString: Ovesh Drop
   m_Icon: {fileID: 0}
