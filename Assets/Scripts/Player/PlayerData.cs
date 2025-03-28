@@ -4,6 +4,7 @@ using Food;
 using Platform;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
 
 namespace Player
 {
@@ -26,11 +27,23 @@ namespace Player
         private bool _hasFloorHit;
         public IPlatform CurrentPlatform { get; private set; }
         
+        [Header("UI")]
+        [SerializeField] private FoodBarController foodBar;
+        
         
         public void Awake()
         {
             PlayerFat = playerInitialFat;
         }
+        private void Start()
+        {
+            if (foodBar == null)
+            {
+                foodBar = Object.FindAnyObjectByType<FoodBarController>();
+            }
+            UpdateFoodBar();
+        }
+
         
         void Update()
         {
@@ -84,7 +97,8 @@ namespace Player
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
                 int addValue = food.Activate();
-                PlayerFat = Mathf.Clamp(PlayerFat + addValue, 1, 10);
+                PlayerFat = Mathf.Clamp(PlayerFat + addValue, 0, 10);
+                UpdateFoodBar();
             }
         }
 
@@ -119,7 +133,13 @@ namespace Player
             }
         }
         
-
+        private void UpdateFoodBar()
+        {
+            if (foodBar != null)
+            {
+                foodBar.SetFoodValue(PlayerFat);
+            }
+        }
        
     }
 }
