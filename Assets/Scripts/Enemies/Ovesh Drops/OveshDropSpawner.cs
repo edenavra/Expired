@@ -17,7 +17,9 @@ public class OveshDropSpawner : MonoBehaviour
         yield return new WaitForSeconds(initialDelay);
         while (true)
         {
-            Instantiate(prefabToSpawn, transform.position, transform.rotation);
+            var drop= OveshPool.Instance.Get();
+            drop.ReturnToPool();
+            drop.transform.position = transform.position;
             yield return new WaitForSeconds(spawnInterval);
         }
     }

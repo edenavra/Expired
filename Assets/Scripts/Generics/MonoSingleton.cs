@@ -30,6 +30,18 @@ namespace DefaultNamespace
 
         // Ensure no other instances can be created by having the constructor as protected
         protected MonoSingleton() { }
+        protected virtual void Awake()
+        {
+            if (!_instance)
+            {
+                _instance = this as T;
+                DontDestroyOnLoad(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
 

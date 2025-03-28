@@ -1,6 +1,8 @@
+using System;
+using DefaultNamespace.MonoPool;
 using UnityEngine;
 
-public class OveshDropsMovement : MonoBehaviour
+public class OveshDropsMovement : MonoBehaviour,IPoolable
 {
     [SerializeField] private float fallSpeed = 2f;
     [SerializeField] GameLayers gameLayers;
@@ -11,6 +13,15 @@ public class OveshDropsMovement : MonoBehaviour
     }
     public void OnCollisionEnter2D(Collision2D other)
     {
-        Destroy(gameObject);
+        OveshPool.Instance.ImmediateReturn(this);
+    }
+    public void ReturnToPool()
+    //after a delay, return the object to the pool
+    {
+        OveshPool.Instance.Return(this);
+    }
+
+    public void Reset()
+    {
     }
 }
