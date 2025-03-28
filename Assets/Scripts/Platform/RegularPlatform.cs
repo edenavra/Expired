@@ -1,34 +1,33 @@
 using System;
 using Food;
+using Player;
 using UnityEngine;
 
 namespace Platform
 {
     public class RegularPlatform:  MonoBehaviour, IPlatform
     {
-        [SerializeField] GameLayers gameLayers;
-       
+        [SerializeField] private GameLayers gameLayers;
+        
         
         private int _currentFat;
         private bool _enterdDeathZone;
 
 
-        public void UpdateOnPlatform(int playerFat)
+        public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement)
         {
             Debug.Log("entered!");
-            _currentFat = playerFat;
-            if (_enterdDeathZone)
-            {
-                gameObject.SetActive(false);
-            }
+            _currentFat = playerData.PlayerFat; 
+            // linear velocity of y is 0
         }
 
         public void OnPlatformEnter()
         {
-            //in future
+            // in future
         }
+        
 
-        public void OnPlatformExit()
+        public void OnPlatformExit(PlayerMovement playerMovement)
         {
             //in future
         }
@@ -37,7 +36,7 @@ namespace Platform
         {
             if ((1 << other.gameObject.layer & gameLayers.deathTriggerLayer) != 0)
             {
-                _enterdDeathZone = true;
+                gameObject.SetActive(false);
             }
         }
     }

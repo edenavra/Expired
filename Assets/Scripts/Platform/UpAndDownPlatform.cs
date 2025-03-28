@@ -1,4 +1,5 @@
 using System;
+using Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,9 +10,11 @@ namespace Platform
         [SerializeField] GameLayers gameLayers;
         private Rigidbody2D _rb;
         [SerializeField] private float jumpForce;
+        // [SerializeField] private float timeUntilActivated = 0.1f;
         private float _gravityScale;
         private int _currentFat;
         private bool _enterdDeathZone;
+        [SerializeField] float platformGravity;
 
         void Awake()
         {
@@ -23,21 +26,20 @@ namespace Platform
 
 
         
-        public void UpdateOnPlatform(int playerFat)
+        public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement)
         {
-            if (_enterdDeathZone)
-            {
-                gameObject.SetActive(false);
-            }
-            _gravityScale = playerFat * 0.2f;
+            _gravityScale = playerData.PlayerFat * platformGravity;
             _rb.gravityScale = _gravityScale;
-            if (playerFat == 10)
+            if (playerData.PlayerFat == 10)
             {
                 _rb.linearVelocity = Vector2.down * jumpForce;
-                return;
             }
-            
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            else if (playerData.IsCeilingAbove)
+            {
+                _rb.linearVelocityY = 0f;
+                playerMovement.StopHorizontalMovement();
+            }
+            else if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 _rb.linearVelocity = Vector2.up * jumpForce;
             }
@@ -45,19 +47,20 @@ namespace Platform
 
         public void OnPlatformEnter()
         {
-            _rb.bodyType = RigidbodyType2D.Dynamic;
             //in future
         }
 
-        public void OnPlatformExit()
+        public void OnPlatformExit(PlayerMovement playerMovement)
         {
+            playerMovement.StopHorizontalMovement();
+            _rb.linearVelocityY = 0f;
             //in future
         }
         public void OnCollisionEnter2D(Collision2D other)
         {
             if ((1 << other.gameObject.layer & gameLayers.deathTriggerLayer) != 0)
             {
-                _enterdDeathZone = true;
+                gameObject.SetActive(false);
             }
         }
     }

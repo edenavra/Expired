@@ -48,5 +48,23 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 1209227469
+    locked: 0
+  - name: Platform
+    uniqueID: 3490230091
+    locked: 0
+  - name: Player
+    uniqueID: 2966676239
+    locked: 0
+  - name: Food
+    uniqueID: 485394083
+    locked: 0
+  - name: Fly
+    uniqueID: 4111550471
+    locked: 0
+  - name: Ovesh
+    uniqueID: 1699812881
+    locked: 0
   m_RenderingLayers:
   - Default

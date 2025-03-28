@@ -9,15 +9,73 @@ namespace Player
 {
     public class PlayerData : MonoBehaviour
     {
+        [Header("Player Values")]
         [SerializeField] PlayerMovement playerMovement;
-        [SerializeField] GameLayers gameLayers;
-        [SerializeField] private int playerInitialFat;
-        public IPlatform CurrentPlatform { get; private set; }
+        [SerializeField] private int playerInitialFat; 
         public int PlayerFat { get; private set; }
+        
+        [Header("Layer Setup")]
+        [SerializeField] private GameLayers gameLayers;
+
+        [Header("Ceiling Check")]
+        [SerializeField] private float ceilingCheckDistance = 1.2f;
+        public bool IsCeilingAbove { get; private set; }
+
+        [Header("Floor Check")]
+        [SerializeField] private float platformBeneathCheckDistance = 1.2f;
+        private bool _hasFloorHit;
+        public IPlatform CurrentPlatform { get; private set; }
+        
         
         public void Awake()
         {
             PlayerFat = playerInitialFat;
+        }
+        
+        void Update()
+        {
+            CheckPlatformBelowAndAbove();
+        }
+
+        private void CheckPlatformBelowAndAbove()
+        {
+            // 1) Check if there's a ceiling above
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.up, ceilingCheckDistance, gameLayers.platformLayer);
+            IsCeilingAbove = hit.collider != null;
+            
+            
+            // 2) Check if there's a platform below
+            RaycastHit2D floorHit = Physics2D.Raycast(
+                transform.position,
+                Vector2.down,
+                platformBeneathCheckDistance,
+                gameLayers.platformLayer
+            );
+            
+            _hasFloorHit = floorHit.collider != null;
+            if (!_hasFloorHit && CurrentPlatform == null) return;
+            if (!_hasFloorHit)
+            {
+                CurrentPlatform.OnPlatformExit(playerMovement);
+                CurrentPlatform = null;
+                return;
+            }
+            IPlatform raycastPlatform = floorHit.collider.GetComponent<IPlatform>();
+            
+            if (raycastPlatform != CurrentPlatform)
+            {
+                if(CurrentPlatform != null) CurrentPlatform.OnPlatformExit(playerMovement);
+                CurrentPlatform = raycastPlatform;
+                CurrentPlatform.OnPlatformEnter();
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = IsCeilingAbove ? Color.green : Color.red;
+            Gizmos.DrawLine(transform.position, transform.position + Vector3.up * ceilingCheckDistance);
+            Gizmos.color = _hasFloorHit ? Color.green : Color.red;
+            Gizmos.DrawLine(transform.position, transform.position + Vector3.down * platformBeneathCheckDistance);
         }
 
         public void OnTriggerEnter2D(Collider2D other)
@@ -27,19 +85,13 @@ namespace Player
                 IFood food = other.gameObject.GetComponent<IFood>();
                 int addValue = food.Activate();
                 PlayerFat = Mathf.Clamp(PlayerFat + addValue, 1, 10);
-                Debug.Log(PlayerFat);
             }
         }
 
         public void OnCollisionEnter2D(Collision2D collision)
         {
-            if ((1 << collision.gameObject.layer & gameLayers.platformLayer) != 0)
-            {
-                if (CurrentPlatform != null) return;
-                CurrentPlatform = collision.gameObject.GetComponent<IPlatform>();
-                CurrentPlatform.OnPlatformEnter();
-            }
-
+            
+            
             if ((1 << collision.gameObject.layer & gameLayers.deathTriggerLayer) != 0)
             {
                 GameManager.Instance.ScreenText =
@@ -66,19 +118,8 @@ namespace Player
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
         }
+        
 
-        public void OnCollisionExit2D(Collision2D collision)
-        {
-            if ((1 << collision.gameObject.layer & gameLayers.platformLayer) != 0)
-            {
-                IPlatform platform = collision.gameObject.GetComponent<IPlatform>();
-                if (CurrentPlatform == platform)
-                {
-                    playerMovement.StopHorizontalMovement();
-                    CurrentPlatform.OnPlatformExit();
-                    CurrentPlatform = null;
-                }
-            }
-        }
+       
     }
 }

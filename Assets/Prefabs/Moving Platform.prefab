@@ -178,6 +178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameLayers: {fileID: 11400000, guid: 81247452ed3ca4cc59a7f9afa7d4a87c, type: 2}
   jumpForce: 5
+  platformGravity: 0.2
 --- !u!251 &5909306039332545810
 PlatformEffector2D:
   m_ObjectHideFlags: 0

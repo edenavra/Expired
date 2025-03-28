@@ -5,9 +5,12 @@ namespace Player
 {
     public class PlayerMovement : MonoBehaviour
     {
-        [SerializeField] private float moveSpeed = 5f;
+        [SerializeField] private float speed;
         [SerializeField] private PlayerData playerData;
+        private float _currentSpeed;
         private Rigidbody2D _rb;
+        [SerializeField] private float playerGravity;
+
         public void Start()
         {
             _rb = GetComponent<Rigidbody2D>();
@@ -16,20 +19,25 @@ namespace Player
         void Update()
         {
             Move();
+            ControlPlayerPyhsics();
+        }
+
+        private void ControlPlayerPyhsics()
+        {
+            _rb.gravityScale = playerData.PlayerFat * playerGravity;
             if (playerData.CurrentPlatform != null)
             {
                 Debug.Log("entered!");
-                _rb.gravityScale = playerData.PlayerFat * 0.2f;
-                playerData.CurrentPlatform.UpdateOnPlatform(playerData.PlayerFat);
+                playerData.CurrentPlatform.
+                    UpdateOnPlatform(playerData,this);
             }
         }
-    
+
         private void Move()
         {
             
             //TODO : make a ray cast so we wont move into blocks
             Vector2 moveInput = Vector2.zero;
-
             if (Keyboard.current.leftArrowKey.isPressed)
             {
                 moveInput.x -= 1;
@@ -39,7 +47,8 @@ namespace Player
                 moveInput.x += 1;
             }
 
-            transform.position += new Vector3(moveInput.x, 0, 0) * (moveSpeed * Time.deltaTime);
+            _currentSpeed = speed + Mathf.Abs(10-playerData.PlayerFat) * 0.1f;  
+            transform.position += new Vector3(moveInput.x, 0, 0) * (_currentSpeed * Time.deltaTime);
         }
 
         public void StopHorizontalMovement()
