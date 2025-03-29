@@ -10,11 +10,8 @@ namespace Platform
         [SerializeField] GameLayers gameLayers;
         private Rigidbody2D _rb;
         [SerializeField] private float jumpForce;
-        // [SerializeField] private float timeUntilActivated = 0.1f;
-        private float _gravityScale;
         private int _currentFat;
         private bool _enterdDeathZone;
-        [SerializeField] float platformGravity;
 
         void Awake()
         {
@@ -28,9 +25,7 @@ namespace Platform
         
         public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement, Func<float> changePlayerPhysics)
         {
-            _gravityScale = playerData.PlayerFat * platformGravity;
-            changePlayerPhysics.Invoke();
-            _rb.gravityScale = _gravityScale;
+            _rb.gravityScale = changePlayerPhysics.Invoke();
             if (playerData.PlayerFat == 10)
             {
                 _rb.linearVelocity = Vector2.down * jumpForce;
@@ -53,7 +48,7 @@ namespace Platform
 
         public void OnPlatformExit(PlayerMovement playerMovement)
         {
-            playerMovement.StopHorizontalMovement();
+            playerMovement.GoDown();
             _rb.linearVelocityY = 0f;
             //in future
         }

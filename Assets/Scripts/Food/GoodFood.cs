@@ -10,7 +10,7 @@ namespace Food
         {
             //Maybe Animation in future 
             Destroy(gameObject);
-            controlPlayerFat.Invoke(1);
+            controlPlayerFat.Invoke(-1);
         }
     }
 }

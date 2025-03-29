@@ -30,7 +30,10 @@ namespace Player
                 Debug.Log("entered!");
                 playerData.CurrentPlatform.
                     UpdateOnPlatform(playerData,this,
-                        () => _rb.gravityScale = playerData.PlayerFat * playerGravity);
+                        () =>{
+                    _rb.gravityScale = playerData.PlayerFat * playerGravity;
+                    return _rb.gravityScale;
+                });
             }
         }
 
@@ -55,6 +58,11 @@ namespace Player
         public void StopHorizontalMovement()
         {
             _rb.linearVelocityY = 0;
+        }
+
+        public void GoDown()
+        {
+            _rb.linearVelocityY = Vector2.down.y;
         }
     }
 }
