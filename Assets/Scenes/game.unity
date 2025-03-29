@@ -5029,9 +5029,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55243af3cac8b5849900a8cabd8eeaa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0
+  speed: 5
   playerData: {fileID: 1182214565}
-  playerGravity: 0
+  playerGravity: 0.2
 --- !u!114 &1182214565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5045,10 +5045,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerMovement: {fileID: 1182214564}
-  playerInitialFat: 0
+  playerInitialFat: 5
   gameLayers: {fileID: 11400000, guid: 81247452ed3ca4cc59a7f9afa7d4a87c, type: 2}
-  ceilingCheckDistance: 1.2
-  platformBeneathCheckDistance: 1.2
+  ceilingCheckDistance: 1
+  platformBeneathCheckDistance: 1.5
   foodBar: {fileID: 1305303154}
 --- !u!1001 &1205183112
 PrefabInstance:
@@ -6664,7 +6664,7 @@ Transform:
   m_GameObject: {fileID: 1576059838}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.1367445, y: -0.29210627, z: -2.0094516}
+  m_LocalPosition: {x: 5.4204855, y: -0.29210627, z: -2.0094516}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
