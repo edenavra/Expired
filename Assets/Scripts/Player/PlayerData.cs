@@ -12,7 +12,7 @@ namespace Player
     {
         [Header("Player Values")]
         [SerializeField] PlayerMovement playerMovement;
-        [SerializeField] private int playerInitialFat; 
+        [SerializeField] public int playerInitialFat; 
         public int PlayerFat { get; private set; }
         
         [Header("Layer Setup")]

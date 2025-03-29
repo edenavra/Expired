@@ -10,6 +10,8 @@ namespace Platform
         [SerializeField] GameLayers gameLayers;
         private Rigidbody2D _rb;
         [SerializeField] private float jumpForce;
+        [SerializeField] private float timeUntilStart = 0.05f;
+        private float _currentTimeUntilStart;
         private int _currentFat;
         private bool _enterdDeathZone;
 
@@ -25,6 +27,8 @@ namespace Platform
         
         public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement, Func<float> changePlayerPhysics)
         {
+            _currentTimeUntilStart -= Time.deltaTime;
+            if (_currentTimeUntilStart >= 0) return;
             _rb.gravityScale = changePlayerPhysics.Invoke();
             if (playerData.PlayerFat == 10)
             {
@@ -43,6 +47,7 @@ namespace Platform
 
         public void OnPlatformEnter()
         {
+            _currentTimeUntilStart = timeUntilStart;
             //in future
         }
 

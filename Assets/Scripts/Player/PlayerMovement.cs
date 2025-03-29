@@ -31,7 +31,7 @@ namespace Player
                 playerData.CurrentPlatform.
                     UpdateOnPlatform(playerData,this,
                         () =>{
-                    _rb.gravityScale = playerData.PlayerFat * playerGravity;
+                    _rb.gravityScale = 1 + (playerData.PlayerFat - playerData.playerInitialFat) * playerGravity;
                     return _rb.gravityScale;
                 });
             }
