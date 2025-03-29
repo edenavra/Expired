@@ -107,8 +107,17 @@ namespace Player
             
             if ((1 << collision.gameObject.layer & gameLayers.deathTriggerLayer) != 0)
             {
-                GameManager.Instance.ScreenText =
-                    PlayerFat == 10 ? ScreenTexts.PlayerIsTooFat : ScreenTexts.PlayerFall;
+                if (collision.transform.position.y > transform.position.y)
+                {
+                    GameManager.Instance.ScreenText =
+                        ScreenTexts.PlayerFlewTooHigh;
+                }
+                else
+                {
+                    GameManager.Instance.ScreenText =
+                        PlayerFat == 10 ? ScreenTexts.PlayerIsTooFat : ScreenTexts.PlayerFall;
+                }
+                
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
 
