@@ -26,9 +26,10 @@ namespace Platform
 
 
         
-        public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement)
+        public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement, Func<float> changePlayerPhysics)
         {
             _gravityScale = playerData.PlayerFat * platformGravity;
+            changePlayerPhysics.Invoke();
             _rb.gravityScale = _gravityScale;
             if (playerData.PlayerFat == 10)
             {

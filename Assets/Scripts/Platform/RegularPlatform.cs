@@ -14,9 +14,10 @@ namespace Platform
         private bool _enterdDeathZone;
 
 
-        public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement)
+        public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement, Func<float> changePlayerPhysics)
         {
             Debug.Log("entered!");
+            changePlayerPhysics.Invoke();            
             _currentFat = playerData.PlayerFat; 
             // linear velocity of y is 0
         }

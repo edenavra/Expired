@@ -96,8 +96,7 @@ namespace Player
             if ((1 << other.gameObject.layer & gameLayers.foodLayer) != 0)
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
-                int addValue = food.Activate();
-                PlayerFat = Mathf.Clamp(PlayerFat + addValue, 0, 10);
+                food.Activate((int addValue) => PlayerFat = Mathf.Clamp(PlayerFat + addValue, 0, 10));
                 UpdateFoodBar();
             }
         }

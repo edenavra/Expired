@@ -24,12 +24,13 @@ namespace Player
 
         private void ControlPlayerPyhsics()
         {
-            _rb.gravityScale = playerData.PlayerFat * playerGravity;
+            
             if (playerData.CurrentPlatform != null)
             {
                 Debug.Log("entered!");
                 playerData.CurrentPlatform.
-                    UpdateOnPlatform(playerData,this);
+                    UpdateOnPlatform(playerData,this,
+                        () => _rb.gravityScale = playerData.PlayerFat * playerGravity);
             }
         }
 

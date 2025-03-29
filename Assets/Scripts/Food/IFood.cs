@@ -1,7 +1,10 @@
+using System;
+using Player;
+
 namespace Food
 {
     public interface IFood
     {
-        public int Activate();
+        public void Activate(Func<int, int> controlPlayerFat);
     }
 }
