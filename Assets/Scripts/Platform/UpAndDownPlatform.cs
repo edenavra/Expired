@@ -10,7 +10,7 @@ namespace Platform
         [SerializeField] GameLayers gameLayers;
         private Rigidbody2D _rb;
         [SerializeField] private float jumpForce;
-        [SerializeField] private float timeUntilStart = 0.05f;
+        [SerializeField] private float timeUntilStart;
         private float _currentTimeUntilStart;
         private int _currentFat;
         private bool _enterdDeathZone;
@@ -47,6 +47,7 @@ namespace Platform
 
         public void OnPlatformEnter()
         {
+            _rb.bodyType = RigidbodyType2D.Dynamic;
             _currentTimeUntilStart = timeUntilStart;
             //in future
         }

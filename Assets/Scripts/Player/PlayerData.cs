@@ -19,11 +19,11 @@ namespace Player
         [SerializeField] private GameLayers gameLayers;
 
         [Header("Ceiling Check")]
-        [SerializeField] private float ceilingCheckDistance = 1.2f;
+        [SerializeField] private float ceilingCheckDistance;
         public bool IsCeilingAbove { get; private set; }
 
         [Header("Floor Check")]
-        [SerializeField] private float platformBeneathCheckDistance = 1.2f;
+        [SerializeField] private float platformBeneathCheckDistance;
         private bool _hasFloorHit;
         public IPlatform CurrentPlatform { get; private set; }
         
@@ -53,7 +53,12 @@ namespace Player
         private void CheckPlatformBelowAndAbove()
         {
             // 1) Check if there's a ceiling above
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.up, ceilingCheckDistance, gameLayers.platformLayer);
+            RaycastHit2D hit = Physics2D.Raycast
+                (transform.position,
+                    Vector2.up,
+                    ceilingCheckDistance, 
+                    gameLayers.platformLayer | gameLayers.obstacleLayer
+                    );
             IsCeilingAbove = hit.collider != null;
             
             
