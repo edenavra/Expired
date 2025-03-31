@@ -6,6 +6,17 @@ public class OveshDropsMovement : MonoBehaviour,IPoolable
 {
     [SerializeField] private float fallSpeed = 2f;
     [SerializeField] GameLayers gameLayers;
+
+    public void Start()
+    {
+        OveshPool.Instance.OnOveshDropHit += ImmediateReturn;
+    }
+
+    public void OnDestroy()
+    {
+        OveshPool.Instance.OnOveshDropHit -= ImmediateReturn;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -19,6 +30,11 @@ public class OveshDropsMovement : MonoBehaviour,IPoolable
     //after a delay, return the object to the pool
     {
         OveshPool.Instance.Return(this);
+    }
+    private void ImmediateReturn()
+    {
+        Debug.Log("Immediate return");
+        OveshPool.Instance.ImmediateReturn(this);
     }
 
     public void Reset()

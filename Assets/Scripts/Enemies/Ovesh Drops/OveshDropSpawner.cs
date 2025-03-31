@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class OveshDropSpawner : MonoBehaviour
 {
@@ -10,6 +12,16 @@ public class OveshDropSpawner : MonoBehaviour
     {
         float initialDelay = Random.Range(0f, 2f);
         StartCoroutine(SpawnPrefab(initialDelay));
+        OveshPool.Instance.OnOveshDropHit += StopSpawn;
+    }
+
+    private void OnDisable()
+    {
+        OveshPool.Instance.OnOveshDropHit -= StopSpawn;
+    }
+    private void StopSpawn()
+    {
+        StopAllCoroutines();
     }
 
     private IEnumerator SpawnPrefab(float initialDelay)

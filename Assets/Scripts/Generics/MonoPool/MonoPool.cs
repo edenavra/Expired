@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 namespace DefaultNamespace.MonoPool
 {
@@ -8,6 +9,8 @@ namespace DefaultNamespace.MonoPool
         [SerializeField] private int _initialSize;
         [SerializeField] private Transform _parent;
         private Stack<T> _available;
+        bool isHit = false;
+        public event Action OnOveshDropHit;
 
         protected override void Awake()
         {
@@ -48,6 +51,14 @@ namespace DefaultNamespace.MonoPool
                 item.gameObject.SetActive(false);
                 _available.Push(item);
             }
+        }
+        public  void HitOveshDrop()
+        {
+            if(isHit)
+                return;
+            OnOveshDropHit?.Invoke();
+            Debug.Log("Hit Ovesh Drop");
+            isHit = true;
         }
     }
 }

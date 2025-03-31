@@ -122,13 +122,14 @@ namespace Player
                     GameManager.Instance.ScreenText =
                         PlayerFat == 10 ? ScreenTexts.PlayerIsTooFat : ScreenTexts.PlayerFall;
                 }
-                
+                OveshPool.Instance.HitOveshDrop();
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
 
             if ((1 << collision.gameObject.layer & gameLayers.oveshLayer) != 0)
             {
                 GameManager.Instance.ScreenText = ScreenTexts.OveshGotPlayer;
+                OveshPool.Instance.HitOveshDrop();
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
 
@@ -136,12 +137,14 @@ namespace Player
             {
                 collision.gameObject.SetActive(false);
                 GameManager.Instance.ScreenText = ScreenTexts.FlyGotPlayer;
+                OveshPool.Instance.HitOveshDrop();
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
             if ((1 << collision.gameObject.layer & gameLayers.trophyLayer) != 0)
             {
                 collision.gameObject.SetActive(false);
                 GameManager.Instance.ScreenText = ScreenTexts.Victory;
+                OveshPool.Instance.HitOveshDrop();
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
         }
