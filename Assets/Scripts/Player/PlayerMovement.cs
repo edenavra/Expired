@@ -9,7 +9,10 @@ namespace Player
         [SerializeField] private PlayerData playerData;
         private float _currentSpeed;
         private Rigidbody2D _rb;
-        [SerializeField] private float playerGravity;
+        [SerializeField] [Range(0.1f, 2f)] private float playerInitialGravity;
+        [SerializeField] [Range(0.1f, 0.5f)] private float playerHeavyEffectOnGravity;
+        [SerializeField] [Range(0.1f, 1f)] private float playerHeavyEffectOnSpeed;
+
 
         public void Start()
         {
@@ -31,7 +34,10 @@ namespace Player
                 playerData.CurrentPlatform.
                     UpdateOnPlatform(playerData,this,
                         () =>{
-                    _rb.gravityScale = 1 + (playerData.PlayerFat - playerData.playerInitialFat) * playerGravity;
+                    _rb.gravityScale = playerInitialGravity + (playerData.PlayerHeavy - playerData.playerInitialHeavy) 
+                        * playerHeavyEffectOnGravity;
+                    // we don't want negative physics
+                    _rb.gravityScale = Mathf.Max(0.1f, _rb.gravityScale);
                     return _rb.gravityScale;
                 });
             }
@@ -40,7 +46,6 @@ namespace Player
         private void Move()
         {
             
-            //TODO : make a ray cast so we wont move into blocks
             Vector2 moveInput = Vector2.zero;
             if (Keyboard.current.leftArrowKey.isPressed)
             {
@@ -51,7 +56,7 @@ namespace Player
                 moveInput.x += 1;
             }
 
-            _currentSpeed = speed + Mathf.Abs(10-playerData.PlayerFat) * 0.1f;  
+            _currentSpeed = speed + Mathf.Abs(playerData.MaxPlayerHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;  
             transform.position += new Vector3(moveInput.x, 0, 0) * (_currentSpeed * Time.deltaTime);
         }
 

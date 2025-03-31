@@ -1,12 +1,15 @@
+using Player;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class FoodBarController : MonoBehaviour
 {
     [SerializeField] private Slider foodSlider;
+    
 
-    public void SetFoodValue(int newFat)
+    public void SetFoodValue(PlayerData playerData)
     {
-        foodSlider.value = newFat;
+        foodSlider.value = playerData.PlayerHeavy;
+        foodSlider.maxValue = playerData.MaxPlayerHeavy;
     }
 }

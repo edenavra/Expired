@@ -5,7 +5,7 @@ namespace DefaultNamespace.UI
         StartMessage,
         OveshGotPlayer,
         Victory,
-        PlayerIsTooFat,
+        PlayerIsTooHeavy,
         PlayerFall,
         FlyGotPlayer,
         PlayerFlewTooHigh
@@ -20,7 +20,7 @@ namespace DefaultNamespace.UI
                 ScreenTexts.StartMessage => "Press enter to start game!",
                 ScreenTexts.OveshGotPlayer => "Game Over! Ovesh got you! Press enter to play again",
                 ScreenTexts.Victory => "You Won! Press enter to play again",
-                ScreenTexts.PlayerIsTooFat => "Game Over! You are too fat! Press enter to play again",
+                ScreenTexts.PlayerIsTooHeavy => "Game Over! You are too Heavy! Press enter to play again",
                 ScreenTexts.PlayerFall => "Game Over! You slipped off! Press enter to play again",
                 ScreenTexts.FlyGotPlayer => "Game Over! Fly Got you! Press enter to play again",
                 ScreenTexts.PlayerFlewTooHigh => "Game Over! You flew too high! Press enter to play again",

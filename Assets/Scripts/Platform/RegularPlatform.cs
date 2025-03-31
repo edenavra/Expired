@@ -10,7 +10,7 @@ namespace Platform
         [SerializeField] private GameLayers gameLayers;
         
         
-        private int _currentFat;
+        
         private bool _enterdDeathZone;
 
 
@@ -18,8 +18,6 @@ namespace Platform
         {
             Debug.Log("entered!");
             changePlayerPhysics.Invoke();            
-            _currentFat = playerData.PlayerFat; 
-            // linear velocity of y is 0
         }
 
         public void OnPlatformEnter()

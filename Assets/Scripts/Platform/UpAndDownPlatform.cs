@@ -12,8 +12,7 @@ namespace Platform
         [SerializeField] private float jumpForce;
         [SerializeField] private float timeUntilStart;
         private float _currentTimeUntilStart;
-        private int _currentFat;
-        private bool _enterdDeathZone;
+        
 
         void Awake()
         {
@@ -30,7 +29,7 @@ namespace Platform
             _currentTimeUntilStart -= Time.deltaTime;
             if (_currentTimeUntilStart >= 0) return;
             _rb.gravityScale = changePlayerPhysics.Invoke();
-            if (playerData.PlayerFat == 10)
+            if (playerData.PlayerHeavy == playerData.MaxPlayerHeavy)
             {
                 _rb.linearVelocity = Vector2.down * jumpForce;
             }

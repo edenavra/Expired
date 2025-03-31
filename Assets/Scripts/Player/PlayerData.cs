@@ -12,8 +12,10 @@ namespace Player
     {
         [Header("Player Values")]
         [SerializeField] PlayerMovement playerMovement;
-        [SerializeField] public int playerInitialFat; 
-        public int PlayerFat { get; private set; }
+        [SerializeField] public int playerInitialHeavy; 
+        public int PlayerHeavy { get; private set; }
+        [SerializeField] private int maxHeavy;
+        public int MaxPlayerHeavy { get; private set; }
         
         [Header("Layer Setup")]
         [SerializeField] private GameLayers gameLayers;
@@ -31,9 +33,12 @@ namespace Player
         [SerializeField] private FoodBarController foodBar;
         
         
+        
+        
         public void Awake()
         {
-            PlayerFat = playerInitialFat;
+            PlayerHeavy = playerInitialHeavy;
+            MaxPlayerHeavy = maxHeavy;
         }
         private void Start()
         {
@@ -101,7 +106,7 @@ namespace Player
             if ((1 << other.gameObject.layer & gameLayers.foodLayer) != 0)
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
-                food.Activate((int addValue) => PlayerFat = Mathf.Clamp(PlayerFat + addValue, 1, 10));
+                food.Activate((int addValue) => PlayerHeavy = Mathf.Clamp(PlayerHeavy + addValue, 1, MaxPlayerHeavy));
                 UpdateFoodBar();
             }
         }
@@ -120,7 +125,7 @@ namespace Player
                 else
                 {
                     GameManager.Instance.ScreenText =
-                        PlayerFat == 10 ? ScreenTexts.PlayerIsTooFat : ScreenTexts.PlayerFall;
+                        PlayerHeavy == MaxPlayerHeavy ? ScreenTexts.PlayerIsTooHeavy : ScreenTexts.PlayerFall;
                 }
                 OveshPool.Instance.HitOveshDrop();
                 SceneManager.LoadScene(gameLayers.loadingSceneNumber);
@@ -153,7 +158,7 @@ namespace Player
         {
             if (foodBar != null)
             {
-                foodBar.SetFoodValue(PlayerFat);
+                foodBar.SetFoodValue(this);
             }
         }
        

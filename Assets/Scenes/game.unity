@@ -5041,11 +5041,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4190749510380153982, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 24
+      value: 24.7
       objectReference: {fileID: 0}
     - target: {fileID: 4190749510380153982, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: -0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4190749510380153982, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6524,7 +6524,7 @@ Transform:
   m_GameObject: {fileID: 1576059838}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.7611265, y: -0.29210627, z: -2.0094516}
+  m_LocalPosition: {x: 5.2103148, y: -0.29210627, z: -2.0094516}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7342,7 +7342,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1826570100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7355,8 +7355,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2295379de5e4488e9a4886106fe97037, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 0.89
-  waitTime: 4.07
+  moveSpeed: 1.5
+  waitTime: 4
 --- !u!61 &1826570101
 BoxCollider2D:
   m_ObjectHideFlags: 0
