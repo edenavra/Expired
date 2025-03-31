@@ -11,6 +11,6 @@ public class GameLayers : ScriptableObject
     public LayerMask deathTriggerLayer;
     public LayerMask obstacleLayer;
     public LayerMask flyLayer;
-    public int loadingSceneNumber;
+    public int startSceneNumber;
     public int gameSceneNumber;
 }

@@ -1,15 +1,21 @@
 
-using DefaultNamespace.UI;
-public class GameManager
-{
-    private static GameManager _instance;
-    public static GameManager Instance => _instance ??= new GameManager();
+using DefaultNamespace;
+using TMPro;
+using UI;
+using UnityEngine;
 
-    public ScreenTexts ScreenText { get; set; }
-    
-    private GameManager()
+public class GameManager: MonoSingleton<GameManager>
+{
+    private ReloadScreen _reloadScreen;
+
+    public void LoadEndGame(ScreenTexts textToRender)
     {
-        ScreenText = ScreenTexts.StartMessage;
+        _reloadScreen.Activate(textToRender);
     }
-    
+
+    public void UpdateReloadScreen(ReloadScreen reloadScreen)
+    {
+        _reloadScreen = reloadScreen;
+        reloadScreen.gameObject.SetActive(false);
+    }
 }

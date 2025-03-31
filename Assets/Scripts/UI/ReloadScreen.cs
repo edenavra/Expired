@@ -1,7 +1,7 @@
-using DefaultNamespace.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 using UnityEngine.SceneManagement;
 
 
@@ -11,16 +11,32 @@ namespace UI
     {
         
         [SerializeField] private TextMeshProUGUI message;
+        [SerializeField] private GameObject blurPanel; 
+        [SerializeField] private GameLayers gameLayers;
     
     
         void Start()
         {
-            message.text = GameManager.Instance.ScreenText.GetText();
+            GameManager.Instance.UpdateReloadScreen(this);
         }
     
         void Update()
         {
-            if (Keyboard.current.enterKey.wasPressedThisFrame) SceneManager.LoadScene("game");
+            if (Keyboard.current.enterKey.wasPressedThisFrame)
+            {
+                gameObject.SetActive(false);
+                blurPanel.SetActive(false);
+                message.gameObject.SetActive(false);
+                SceneManager.LoadScene(gameLayers.gameSceneNumber);
+            }
+        }
+
+        public void Activate(ScreenTexts textToRender)
+        { 
+            gameObject.SetActive(true);
+            blurPanel.SetActive(true);
+            message.gameObject.SetActive(true);
+            message.text = textToRender.GetText();
         }
     }
 }

@@ -1,7 +1,7 @@
 using System;
-using DefaultNamespace.UI;
 using Food;
 using Platform;
+using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
@@ -117,43 +117,38 @@ namespace Player
             
             if ((1 << collision.gameObject.layer & gameLayers.deathTriggerLayer) != 0)
             {
-                if (collision.transform.position.y > transform.position.y)
-                {
-                    GameManager.Instance.ScreenText =
-                        ScreenTexts.PlayerFlewTooHigh;
-                }
-                else
-                {
-                    GameManager.Instance.ScreenText =
-                        PlayerHeavy == MaxPlayerHeavy ? ScreenTexts.PlayerIsTooHeavy : ScreenTexts.PlayerFall;
-                }
+                if (collision.transform.position.y > transform.position.y) 
+                    FinishGame(ScreenTexts.PlayerFlewTooHigh);
+                else if(PlayerHeavy == MaxPlayerHeavy) 
+                    FinishGame(ScreenTexts.PlayerIsTooHeavy);
+                else 
+                    FinishGame(ScreenTexts.PlayerFall);
+                
                 OveshPool.Instance.HitOveshDrop();
-                SceneManager.LoadScene(gameLayers.loadingSceneNumber);
             }
 
             if ((1 << collision.gameObject.layer & gameLayers.oveshLayer) != 0)
-            {
-                GameManager.Instance.ScreenText = ScreenTexts.OveshGotPlayer;
-                OveshPool.Instance.HitOveshDrop();
-                SceneManager.LoadScene(gameLayers.loadingSceneNumber);
-            }
-
+                FinishGame(ScreenTexts.OveshGotPlayer);
+            
             if ((1 << collision.gameObject.layer & gameLayers.flyLayer) != 0)
             {
                 collision.gameObject.SetActive(false);
-                GameManager.Instance.ScreenText = ScreenTexts.FlyGotPlayer;
-                OveshPool.Instance.HitOveshDrop();
-                SceneManager.LoadScene(gameLayers.loadingSceneNumber);
+                FinishGame(ScreenTexts.FlyGotPlayer);
             }
             if ((1 << collision.gameObject.layer & gameLayers.trophyLayer) != 0)
             {
                 collision.gameObject.SetActive(false);
-                GameManager.Instance.ScreenText = ScreenTexts.Victory;
-                OveshPool.Instance.HitOveshDrop();
-                SceneManager.LoadScene(gameLayers.loadingSceneNumber);
+                FinishGame(ScreenTexts.Victory);
             }
         }
-        
+
+        private void FinishGame(ScreenTexts messageToRender)
+        {
+            GameManager.Instance.LoadEndGame(messageToRender);
+            OveshPool.Instance.HitOveshDrop();
+            gameObject.SetActive(false);
+        }
+
         private void UpdateFoodBar()
         {
             if (foodBar != null)

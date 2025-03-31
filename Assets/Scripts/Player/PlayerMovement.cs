@@ -9,9 +9,9 @@ namespace Player
         [SerializeField] private PlayerData playerData;
         private float _currentSpeed;
         private Rigidbody2D _rb;
-        [SerializeField] [Range(0.1f, 2f)] private float playerInitialGravity;
-        [SerializeField] [Range(0.1f, 0.5f)] private float playerHeavyEffectOnGravity;
-        [SerializeField] [Range(0.1f, 1f)] private float playerHeavyEffectOnSpeed;
+        [SerializeField] [Range(0.1f, 3f)] private float playerInitialGravity;
+        [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnGravity;
+        [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnSpeed;
 
 
         public void Start()

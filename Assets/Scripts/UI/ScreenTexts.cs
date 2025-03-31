@@ -1,4 +1,4 @@
-namespace DefaultNamespace.UI
+namespace UI
 {
     public enum ScreenTexts
     {
@@ -17,7 +17,6 @@ namespace DefaultNamespace.UI
         {
             return screenText switch
             {
-                ScreenTexts.StartMessage => "Press enter to start game!",
                 ScreenTexts.OveshGotPlayer => "Game Over! Ovesh got you! Press enter to play again",
                 ScreenTexts.Victory => "You Won! Press enter to play again",
                 ScreenTexts.PlayerIsTooHeavy => "Game Over! You are too Heavy! Press enter to play again",
@@ -27,5 +26,6 @@ namespace DefaultNamespace.UI
                 _ => ""
             };
         }
+        
     }
 }
