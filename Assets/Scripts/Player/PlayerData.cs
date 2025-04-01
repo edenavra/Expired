@@ -130,11 +130,11 @@ namespace Player
             if ((1 << collision.gameObject.layer & gameLayers.oveshLayer) != 0)
                 FinishGame(ScreenTexts.OveshGotPlayer);
             
-            if ((1 << collision.gameObject.layer & gameLayers.flyLayer) != 0)
-            {
-                collision.gameObject.SetActive(false);
-                FinishGame(ScreenTexts.FlyGotPlayer);
-            }
+            // if ((1 << collision.gameObject.layer & gameLayers.flyLayer) != 0)
+            // {
+            //     collision.gameObject.SetActive(false);
+            //     FinishGame(ScreenTexts.FlyGotPlayer);
+            // }
             if ((1 << collision.gameObject.layer & gameLayers.trophyLayer) != 0)
             {
                 collision.gameObject.SetActive(false);
