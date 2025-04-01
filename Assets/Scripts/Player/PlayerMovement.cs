@@ -11,10 +11,11 @@ namespace Player
         [Header("Player Scripts")]
         [SerializeField] private PlayerData playerData;
         
-        private float _currentSpeed;
         private Rigidbody2D _rb;
         
         [Header("Player Movement")]
+        [SerializeField,ReadOnly] private float currentSpeed;
+        [SerializeField, ReadOnly] private float currentGravity;
         [SerializeField] private float speed;
         [SerializeField] [Range(0.1f, 3f)] private float playerInitialGravity;
         [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnGravity;
@@ -50,6 +51,7 @@ namespace Player
                         * playerHeavyEffectOnGravity;
                     // we don't want negative physics
                     _rb.gravityScale = Mathf.Max(0.1f, _rb.gravityScale);
+                    currentGravity =_rb.gravityScale;
                     return _rb.gravityScale;
                 });
             }
@@ -83,8 +85,9 @@ namespace Player
                 transform.localScale = scale;
             }
             
-            _currentSpeed = speed + Mathf.Abs(playerData.MaxPlayerHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;  
-            transform.position += new Vector3(moveInput.x, 0, 0) * (_currentSpeed * Time.deltaTime);
+            currentSpeed = speed + (playerData.playerInitialHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;
+            currentSpeed = Mathf.Max(currentSpeed, 0.5f);
+            transform.position += new Vector3(moveInput.x, 0, 0) * ( currentSpeed * Time.deltaTime);
         }
 
         public void StopHorizontalMovement()

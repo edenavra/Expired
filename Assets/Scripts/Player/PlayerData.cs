@@ -13,9 +13,9 @@ namespace Player
         [Header("Player Scripts")]
         [SerializeField] PlayerMovement playerMovement;
         [Header("Player Values")]
-        [SerializeField] public int playerInitialHeavy; 
+        [SerializeField,ReadOnly] public int playerInitialHeavy = 1; 
         public int PlayerHeavy { get; private set; }
-        [SerializeField] private int maxHeavy;
+        [SerializeField,ReadOnly] private int maxHeavy = 4;
         public int MaxPlayerHeavy { get; private set; }
         
         [Header("Layer Setup")]
