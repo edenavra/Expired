@@ -6497,8 +6497,8 @@ MonoBehaviour:
   m_FillRect: {fileID: 1440507627}
   m_HandleRect: {fileID: 0}
   m_Direction: 2
-  m_MinValue: 1
-  m_MaxValue: 4
+  m_MinValue: 0
+  m_MaxValue: 3
   m_WholeNumbers: 1
   m_Value: 1
   m_OnValueChanged:
@@ -7553,7 +7553,7 @@ Transform:
   m_GameObject: {fileID: 1576059838}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.442691, y: -0.29210627, z: -2.0094516}
+  m_LocalPosition: {x: 5.2038565, y: -0.29210603, z: -2.0094516}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8303,7 +8303,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1810197373
 Transform:
   m_ObjectHideFlags: 0
@@ -9876,30 +9876,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 3513953938353087013, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
-      propertyPath: m_Size.y
-      value: 14.383652
-      objectReference: {fileID: 0}
-    - target: {fileID: 3513953938353087013, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.33868003
-      objectReference: {fileID: 0}
-    - target: {fileID: 6103430897925109515, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
-      propertyPath: playerHeavyEffectOnSpeed
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
       propertyPath: foodBar
       value: 
       objectReference: {fileID: 1305303154}
-    - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
-      propertyPath: ceilingCheckDistance
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
-      propertyPath: inFrontChekcingDistance
-      value: 0.3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

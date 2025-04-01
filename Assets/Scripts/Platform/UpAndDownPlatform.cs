@@ -29,7 +29,7 @@ namespace Platform
             _currentTimeUntilStart -= Time.deltaTime;
             if (_currentTimeUntilStart >= 0) return;
             _rb.gravityScale = changePlayerPhysics.Invoke();
-            if (playerData.PlayerHeavy == playerData.MaxPlayerHeavy)
+            if (playerData.GetCurrentState() == SickStates.VerySick)
             {
                 _rb.linearVelocity = Vector2.down * jumpForce;
             }

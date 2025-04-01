@@ -5,6 +5,6 @@ namespace Food
 {
     public interface IFood
     {
-        public void Activate(Func<int, int> controlPlayerFat);
+        public void Activate(Func<int, SickStates> controlPlayerFat);
     }
 }

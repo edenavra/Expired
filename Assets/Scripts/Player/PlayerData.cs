@@ -13,11 +13,8 @@ namespace Player
         [Header("Player Scripts")]
         [SerializeField] PlayerMovement playerMovement;
         [Header("Player Values")]
-        [SerializeField,ReadOnly] public int playerInitialHeavy = 1; 
-        public int PlayerHeavy { get; private set; }
-        [SerializeField,ReadOnly] private int maxHeavy = 4;
-        public int MaxPlayerHeavy { get; private set; }
-        
+        [SerializeField,ReadOnly] private SickStates currentState = SickStates.NotSick; 
+        public SickStates GetCurrentState() => currentState;
         [Header("Layer Setup")]
         [SerializeField] private GameLayers gameLayers;
 
@@ -55,8 +52,6 @@ namespace Player
             BoxCollider2D col = GetComponent<BoxCollider2D>(); 
             _width = col.size.x * transform.localScale.x;
             _height = col.size.y * transform.localScale.y;
-            PlayerHeavy = playerInitialHeavy;
-            MaxPlayerHeavy = maxHeavy;
         }
         private void Start()
         {
@@ -198,7 +193,7 @@ namespace Player
             if ((1 << other.gameObject.layer & gameLayers.foodLayer) != 0)
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
-                food.Activate((int addValue) => PlayerHeavy = Mathf.Clamp(PlayerHeavy + addValue, 1, MaxPlayerHeavy));
+                food.Activate((int addValue) => currentState = (SickStates) Mathf.Clamp((int)currentState + addValue, 0, (int)SickStates.VerySick));
                 UpdateFoodBar();
             }
         }
@@ -211,7 +206,7 @@ namespace Player
             {
                 if (collision.transform.position.y > transform.position.y) 
                     FinishGame(ScreenTexts.PlayerFlewTooHigh);
-                else if(PlayerHeavy == MaxPlayerHeavy) 
+                else if(currentState == SickStates.VerySick) 
                     FinishGame(ScreenTexts.PlayerIsTooHeavy);
                 else 
                     FinishGame(ScreenTexts.PlayerFall);
