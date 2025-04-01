@@ -7,6 +7,7 @@ using UnityEngine;
 public class GameManager: MonoSingleton<GameManager>
 {
     private ReloadScreen _reloadScreen;
+    private bool _didTutorial = false;
 
     public void LoadEndGame(ScreenTexts textToRender)
     {
