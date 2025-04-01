@@ -10,11 +10,12 @@ namespace Player
 {
     public class PlayerData : MonoBehaviour
     {
-        [Header("Player Values")]
+        [Header("Player Scripts")]
         [SerializeField] PlayerMovement playerMovement;
-        [SerializeField] public int playerInitialHeavy; 
+        [Header("Player Values")]
+        [SerializeField,ReadOnly] public int playerInitialHeavy = 1; 
         public int PlayerHeavy { get; private set; }
-        [SerializeField] private int maxHeavy;
+        [SerializeField,ReadOnly] private int maxHeavy = 4;
         public int MaxPlayerHeavy { get; private set; }
         
         [Header("Layer Setup")]
@@ -31,12 +32,19 @@ namespace Player
         
         [Header("UI")]
         [SerializeField] private FoodBarController foodBar;
-        
-        
-        
-        
+
+        private Vector2 _left;
+        private Vector2 _right;
+        private bool _isRightAbove;
+        private bool _isLeftAbove;
+        private float _width;
+
+
         public void Awake()
         {
+            BoxCollider2D col = GetComponent<BoxCollider2D>(); 
+            _width = col.size.x * transform.localScale.x;
+            
             PlayerHeavy = playerInitialHeavy;
             MaxPlayerHeavy = maxHeavy;
         }
@@ -58,24 +66,45 @@ namespace Player
         private void CheckPlatformBelowAndAbove()
         {
             // 1) Check if there's a ceiling above
-            RaycastHit2D hit = Physics2D.Raycast
-                (transform.position,
-                    Vector2.up,
-                    ceilingCheckDistance, 
-                    gameLayers.platformLayer | gameLayers.obstacleLayer
-                    );
-            IsCeilingAbove = hit.collider != null;
-            
+            _left = (Vector2)transform.position + new Vector2(-_width / 2f,0);
+            _right = (Vector2)transform.position + new Vector2(_width / 2f,0);
+            RaycastHit2D hitLeft = Physics2D.Raycast(
+                _left,
+                Vector2.up,
+                ceilingCheckDistance,
+                gameLayers.platformLayer | gameLayers.obstacleLayer
+            );
+
+            RaycastHit2D hitRight = Physics2D.Raycast(
+                _right,
+                Vector2.up,
+                ceilingCheckDistance,
+                gameLayers.platformLayer | gameLayers.obstacleLayer
+            );
+
+            _isRightAbove = hitRight.collider != null;
+            _isLeftAbove = hitLeft.collider != null;
+            IsCeilingAbove = _isRightAbove || _isLeftAbove;
             
             // 2) Check if there's a platform below
-            RaycastHit2D floorHit = Physics2D.Raycast(
-                transform.position,
+            RaycastHit2D floorHitRight = Physics2D.Raycast(
+                _right,
                 Vector2.down,
                 platformBeneathCheckDistance,
                 gameLayers.platformLayer
             );
             
-            _hasFloorHit = floorHit.collider != null;
+            RaycastHit2D floorHitLeft = Physics2D.Raycast(
+                _left,
+                Vector2.down,
+                platformBeneathCheckDistance,
+                gameLayers.platformLayer
+            );
+            
+            
+            
+             _hasFloorHit = playerMovement.FacingDirection ==  1 ? 
+                 floorHitLeft.collider != null : floorHitRight.collider != null;
             if (!_hasFloorHit && CurrentPlatform == null) return;
             if (!_hasFloorHit)
             {
@@ -83,7 +112,8 @@ namespace Player
                 CurrentPlatform = null;
                 return;
             }
-            IPlatform raycastPlatform = floorHit.collider.GetComponent<IPlatform>();
+            IPlatform raycastPlatform = playerMovement.FacingDirection ==  1 ? 
+                floorHitLeft.collider.GetComponent<IPlatform>() : floorHitRight.collider.GetComponent<IPlatform>();
             
             if (raycastPlatform != CurrentPlatform)
             {
@@ -95,10 +125,13 @@ namespace Player
 
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = IsCeilingAbove ? Color.green : Color.red;
-            Gizmos.DrawLine(transform.position, transform.position + Vector3.up * ceilingCheckDistance);
+            Gizmos.color = _isRightAbove ? Color.green : Color.red;
+            Gizmos.DrawLine(transform.position, (Vector3)_right + Vector3.up * ceilingCheckDistance);
+            Gizmos.color = _isLeftAbove ? Color.green : Color.red;
+            Gizmos.DrawLine(transform.position, (Vector3)_left + Vector3.up * ceilingCheckDistance);
             Gizmos.color = _hasFloorHit ? Color.green : Color.red;
-            Gizmos.DrawLine(transform.position, transform.position + Vector3.down * platformBeneathCheckDistance);
+            Gizmos.DrawLine(transform.position, playerMovement.FacingDirection == 1 ? (Vector3)_left 
+                + Vector3.down * platformBeneathCheckDistance: (Vector3)_right + Vector3.down * platformBeneathCheckDistance);
         }
 
         public void OnTriggerEnter2D(Collider2D other)
