@@ -574,8 +574,8 @@ Transform:
   m_GameObject: {fileID: 78319703}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4904322, y: -2.86, z: 0}
-  m_LocalScale: {x: 0.35, y: 0.7178651, z: 1}
+  m_LocalPosition: {x: -0.4904322, y: -1.53, z: 0}
+  m_LocalScale: {x: 0.35, y: 0.35, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1639932837}
@@ -4237,8 +4237,8 @@ Transform:
   m_GameObject: {fileID: 813573598}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.004, y: -4.26, z: -0}
-  m_LocalScale: {x: 0.37624156, y: 1, z: 1}
+  m_LocalPosition: {x: -0.004, y: -1.41, z: -0}
+  m_LocalScale: {x: 0.37624156, y: 0.3762416, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1246748654}
@@ -6265,8 +6265,8 @@ Transform:
   m_GameObject: {fileID: 1243825477}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4904322, y: -5.09, z: 0}
-  m_LocalScale: {x: 0.34375, y: 1.1804192, z: 1}
+  m_LocalPosition: {x: -0.4904322, y: -1.34, z: 0}
+  m_LocalScale: {x: 0.34375, y: 0.34375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2135780524}
@@ -7879,8 +7879,16 @@ PrefabInstance:
       value: 0.923824
       objectReference: {fileID: 0}
     - target: {fileID: 3088976728829172929, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
+      propertyPath: m_Size.y
+      value: 0.7744001
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088976728829172929, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_Offset.x
       value: -0.48561588
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088976728829172929, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.11279993
       objectReference: {fileID: 0}
     - target: {fileID: 4190749510380153982, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_LocalScale.y
