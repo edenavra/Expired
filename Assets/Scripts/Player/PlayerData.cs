@@ -10,8 +10,9 @@ namespace Player
 {
     public class PlayerData : MonoBehaviour
     {
-        [Header("Player Values")]
+        [Header("Player Scripts")]
         [SerializeField] PlayerMovement playerMovement;
+        [Header("Player Values")]
         [SerializeField] public int playerInitialHeavy; 
         public int PlayerHeavy { get; private set; }
         [SerializeField] private int maxHeavy;

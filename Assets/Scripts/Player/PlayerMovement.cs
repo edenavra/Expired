@@ -7,14 +7,22 @@ namespace Player
     {
         private static readonly int FallAnimator = Animator.StringToHash("fall");
         private static readonly int MoveAnimator = Animator.StringToHash("move");
-        [SerializeField] private float speed;
+        
+        [Header("Player Scripts")]
         [SerializeField] private PlayerData playerData;
-        [SerializeField] private Animator animator;
+        
         private float _currentSpeed;
         private Rigidbody2D _rb;
+        
+        [Header("Player Movement")]
+        [SerializeField] private float speed;
         [SerializeField] [Range(0.1f, 3f)] private float playerInitialGravity;
         [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnGravity;
         [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnSpeed;
+        
+        [Header("Player Animation")]
+        [SerializeField] private Animator animator;
+        [SerializeField] [Range(0f, 2f)] private float speedDownFallAniamtion;
         
 
 
@@ -62,14 +70,17 @@ namespace Player
             
             animator.SetBool(FallAnimator,false);
             animator.SetBool(MoveAnimator,false);
-            
-            if (playerData.CurrentPlatform == null)
+
+            if (playerData.CurrentPlatform == null && _rb.linearVelocityY < -speedDownFallAniamtion) 
             {
                 animator.SetBool(FallAnimator,true);
             }
             else if (moveInput.x != 0)
             {
                 animator.SetBool(MoveAnimator,true);
+                Vector3 scale = transform.localScale;
+                scale.x = Mathf.Abs(scale.x) * Mathf.Sign(moveInput.x);
+                transform.localScale = scale;
             }
             
             _currentSpeed = speed + Mathf.Abs(playerData.MaxPlayerHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;  
