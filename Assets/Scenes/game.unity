@@ -7415,7 +7415,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1826570100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8884,6 +8884,14 @@ PrefabInstance:
     - target: {fileID: 2105421609527302868, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3513953938353087013, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: m_Size.y
+      value: 14.383652
+      objectReference: {fileID: 0}
+    - target: {fileID: 3513953938353087013, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.33868003
       objectReference: {fileID: 0}
     - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
       propertyPath: foodBar
