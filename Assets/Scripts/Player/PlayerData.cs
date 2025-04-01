@@ -28,6 +28,9 @@ namespace Player
         [Header("Floor Check")]
         [SerializeField] private float platformBeneathCheckDistance;
         private bool _hasFloorHit;
+        [Header("In Front Check")]
+        [SerializeField] private float inFrontChekcingDistance;
+        public bool ObstacleInFront { get; private set; }
         public IPlatform CurrentPlatform { get; private set; }
         
         [Header("UI")]
@@ -38,13 +41,20 @@ namespace Player
         private bool _isRightAbove;
         private bool _isLeftAbove;
         private float _width;
+        private float _height;
+        private Vector2 _bottom;
+        private Vector2 _top;
+        private Vector2 _direction;
+        private bool _hitMidInFrontBool;
+        private bool _hitTopInFrontBool;
+        private bool _hitBottomInFrontBool;
 
 
         public void Awake()
         {
             BoxCollider2D col = GetComponent<BoxCollider2D>(); 
             _width = col.size.x * transform.localScale.x;
-            
+            _height = col.size.y * transform.localScale.y;
             PlayerHeavy = playerInitialHeavy;
             MaxPlayerHeavy = maxHeavy;
         }
@@ -61,7 +71,45 @@ namespace Player
         void Update()
         {
             CheckPlatformBelowAndAbove();
+            CheckPlatformObstacleInFront();
         }
+
+        private void CheckPlatformObstacleInFront()
+        {
+            _bottom = (Vector2)transform.position + new Vector2(0, -_height / 4);
+            _top = (Vector2)transform.position + new Vector2(0, _height / 4);
+            _direction = new Vector2(playerMovement.FacingDirection,0);
+            // Checks if there's a obstacle/platform in front of player
+            RaycastHit2D hitTopInFront = Physics2D.Raycast(
+                _top,
+                _direction,
+                inFrontChekcingDistance,
+                gameLayers.platformLayer | gameLayers.obstacleLayer
+            );
+            
+            RaycastHit2D hitMidInFront = Physics2D.Raycast(
+                transform.position,
+                _direction,
+                inFrontChekcingDistance,
+                gameLayers.platformLayer | gameLayers.obstacleLayer
+            );
+            
+            RaycastHit2D hitBottomInFront = Physics2D.Raycast(
+                _bottom,
+                _direction,
+                inFrontChekcingDistance,
+                gameLayers.platformLayer | gameLayers.obstacleLayer
+            );
+
+            _hitMidInFrontBool = hitMidInFront.collider != null;
+            _hitTopInFrontBool = hitTopInFront.collider != null;
+            _hitBottomInFrontBool = hitBottomInFront.collider != null;
+            
+            ObstacleInFront = _hitMidInFrontBool || _hitTopInFrontBool || _hitBottomInFrontBool;
+            
+            
+        }
+
 
         private void CheckPlatformBelowAndAbove()
         {
@@ -125,13 +173,24 @@ namespace Player
 
         private void OnDrawGizmosSelected()
         {
+            //ceiling gizmos
             Gizmos.color = _isRightAbove ? Color.green : Color.red;
-            Gizmos.DrawLine(transform.position, (Vector3)_right + Vector3.up * ceilingCheckDistance);
+            Gizmos.DrawLine(_right, (Vector3)_right + Vector3.up * ceilingCheckDistance);
             Gizmos.color = _isLeftAbove ? Color.green : Color.red;
-            Gizmos.DrawLine(transform.position, (Vector3)_left + Vector3.up * ceilingCheckDistance);
+            Gizmos.DrawLine(_left, (Vector3)_left + Vector3.up * ceilingCheckDistance);
+            
+            //bottom gizmos
             Gizmos.color = _hasFloorHit ? Color.green : Color.red;
-            Gizmos.DrawLine(transform.position, playerMovement.FacingDirection == 1 ? (Vector3)_left 
-                + Vector3.down * platformBeneathCheckDistance: (Vector3)_right + Vector3.down * platformBeneathCheckDistance);
+            Vector3 currentRaycastStartingPosition =  playerMovement.FacingDirection == 1 ? _left : _right;
+            Gizmos.DrawLine(currentRaycastStartingPosition , currentRaycastStartingPosition + Vector3.down * platformBeneathCheckDistance);
+            
+            //in front gizmos
+            Gizmos.color = _hitBottomInFrontBool ? Color.green : Color.red;
+            Gizmos.DrawLine(_bottom, (Vector3)_bottom + (Vector3)_direction * inFrontChekcingDistance);
+            Gizmos.color = _hitMidInFrontBool ? Color.green : Color.red;
+            Gizmos.DrawLine(transform.position, transform.position + (Vector3)_direction * inFrontChekcingDistance);
+            Gizmos.color = _hitTopInFrontBool ? Color.green : Color.red;
+            Gizmos.DrawLine(_top, (Vector3)_top + (Vector3)_direction * inFrontChekcingDistance);
         }
 
         public void OnTriggerEnter2D(Collider2D other)
