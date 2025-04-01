@@ -9884,10 +9884,22 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.33868003
       objectReference: {fileID: 0}
+    - target: {fileID: 6103430897925109515, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: playerHeavyEffectOnSpeed
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
       propertyPath: foodBar
       value: 
       objectReference: {fileID: 1305303154}
+    - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: ceilingCheckDistance
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: inFrontChekcingDistance
+      value: 0.3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

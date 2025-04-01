@@ -86,10 +86,14 @@ namespace Player
                 scale.x = Mathf.Abs(scale.x) * Mathf.Sign(moveInput.x);
                 transform.localScale = scale;
             }
+
+            if (!playerData.ObstacleInFront)
+            {
+                currentSpeed = speed + (playerData.playerInitialHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;
+                currentSpeed = Mathf.Max(currentSpeed, 0.5f);
+                transform.position += new Vector3(moveInput.x, 0, 0) * ( currentSpeed * Time.deltaTime);
+            }
             
-            currentSpeed = speed + (playerData.playerInitialHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;
-            currentSpeed = Mathf.Max(currentSpeed, 0.5f);
-            transform.position += new Vector3(moveInput.x, 0, 0) * ( currentSpeed * Time.deltaTime);
         }
 
         
