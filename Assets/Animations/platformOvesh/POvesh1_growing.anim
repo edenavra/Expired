@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: ovesh1_growing
+  m_Name: POvesh1_growing
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,9 +21,9 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 2021325700, guid: c4a487d81a17246ccbebe95199dc359d, type: 3}
+      value: {fileID: 0}
     - time: 0.125
-      value: {fileID: 593652201, guid: 8636dc1f281a94ceda419057500840fa, type: 3}
+      value: {fileID: 0}
     - time: 0.25
       value: {fileID: 7393637447140822919, guid: 00df763577ede4b3f8f5031cc41b308f, type: 3}
     - time: 0.375
@@ -56,8 +56,8 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 2021325700, guid: c4a487d81a17246ccbebe95199dc359d, type: 3}
-    - {fileID: 593652201, guid: 8636dc1f281a94ceda419057500840fa, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 7393637447140822919, guid: 00df763577ede4b3f8f5031cc41b308f, type: 3}
     - {fileID: -1635119059196159038, guid: 9c384de6c7d844bee8d7e10e3a474961, type: 3}
     - {fileID: -4805474362232562877, guid: 1fba1bfa78097450984a6e8961590b74, type: 3}
