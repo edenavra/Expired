@@ -22,6 +22,13 @@ namespace Ovesh
                 yield return null;
             }
         }
-        
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            PlatfOveshPart moldPart = other.GetComponent<PlatfOveshPart>();
+            if (moldPart != null)
+            {
+                moldPart.Grow();
+            }
+        }
     }
 }
