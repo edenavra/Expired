@@ -13,4 +13,5 @@ public class GameLayers : ScriptableObject
     public LayerMask flyLayer;
     public int startSceneNumber;
     public int gameSceneNumber;
+    public int tutorialSceneNumber;
 }

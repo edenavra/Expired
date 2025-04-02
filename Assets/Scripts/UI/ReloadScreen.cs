@@ -47,7 +47,10 @@ namespace UI
         {
             if (Keyboard.current.enterKey.wasPressedThisFrame && _finishedFade)
             {
-                SceneManager.LoadScene(gameLayers.gameSceneNumber);
+                if(GameManager.Instance.DidTutorial())
+                    SceneManager.LoadScene(gameLayers.gameSceneNumber);
+                else
+                    SceneManager.LoadScene(gameLayers.tutorialSceneNumber);
             }
         }
 

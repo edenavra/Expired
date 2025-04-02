@@ -18,7 +18,7 @@ namespace UI
 
         private void LoadGameScene()
         {
-            SceneManager.LoadScene(gameLayers.gameSceneNumber);
+            if (Keyboard.current.enterKey.wasPressedThisFrame) SceneManager.LoadScene(gameLayers.tutorialSceneNumber);
         }
         
     }
