@@ -24,6 +24,16 @@ namespace Ovesh
         }
         private void OnTriggerEnter2D(Collider2D other)
         {
+            ActivateMoldGrowth(other);
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            ActivateMoldGrowth(other);
+        }
+
+        private void ActivateMoldGrowth(Collider2D other)
+        {
             PlatfOveshPart moldPart = other.GetComponent<PlatfOveshPart>();
             if (moldPart != null)
             {
