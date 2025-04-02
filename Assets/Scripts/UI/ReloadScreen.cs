@@ -35,7 +35,7 @@ namespace UI
         [SerializeField] private TextMeshProUGUI message;
         [SerializeField] private Image winScreen;
         [SerializeField] private Image loseScreen;
-        
+        private bool _finishedFade = false;
 
 
         void Start()
@@ -45,7 +45,7 @@ namespace UI
     
         void Update()
         {
-            if (Keyboard.current.enterKey.wasPressedThisFrame)
+            if (Keyboard.current.enterKey.wasPressedThisFrame && _finishedFade)
             {
                 SceneManager.LoadScene(gameLayers.gameSceneNumber);
             }
@@ -58,8 +58,8 @@ namespace UI
             blurImage.DOFade(chosenBlurForScreen, fadeDurationForScreen).SetEase(fadeEaseForScreen);
             message.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
             
-            if(textToRender == ScreenTexts.Victory) winScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
-            else loseScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+            if(textToRender == ScreenTexts.Victory) winScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage).OnComplete(() => _finishedFade = true);
+            else loseScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage).OnComplete(() => _finishedFade = true);
             
         }
 
