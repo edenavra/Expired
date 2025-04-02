@@ -1,8 +1,12 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using UnityEngine.UI;
+using DG.Tweening;
+using Microsoft.Unity.VisualStudio.Editor;
+using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
+using Image = UnityEngine.UI.Image;
 
 
 namespace UI
@@ -10,11 +14,30 @@ namespace UI
     public class ReloadScreen : MonoBehaviour
     {
         
-        [SerializeField] private TextMeshProUGUI message;
-        [SerializeField] private GameObject blurPanel; 
         [SerializeField] private GameLayers gameLayers;
-    
-    
+        
+        
+        [Header("Screen Blur Settings")]
+        [SerializeField][Range(0f, 1f)] private float chosenBlurForScreen;
+        [SerializeField] private Ease fadeEaseForScreen = Ease.Linear;
+        [SerializeField] private float fadeDurationForScreen;
+        
+        [Header("Message Blur Settings")]
+        [SerializeField] private Ease fadeEaseForMessage = Ease.Linear;
+        [SerializeField] private float fadeDurationForMessage;
+        
+        [Header("Winnig/Losing Image Blur Settings")]
+        [SerializeField] private Ease fadeEaseForFinalImage = Ease.Linear;
+        [SerializeField] private float fadeDurationForFinalImage;
+        
+        [Header("Game Objects")]
+        [SerializeField] private Image blurImage; 
+        [SerializeField] private TextMeshProUGUI message;
+        [SerializeField] private Image winScreen;
+        [SerializeField] private Image loseScreen;
+        
+
+
         void Start()
         {
             GameManager.Instance.UpdateReloadScreen(this);
@@ -24,19 +47,22 @@ namespace UI
         {
             if (Keyboard.current.enterKey.wasPressedThisFrame)
             {
-                gameObject.SetActive(false);
-                blurPanel.SetActive(false);
-                message.gameObject.SetActive(false);
                 SceneManager.LoadScene(gameLayers.gameSceneNumber);
             }
         }
 
         public void Activate(ScreenTexts textToRender)
-        { 
-            gameObject.SetActive(true);
-            blurPanel.SetActive(true);
-            message.gameObject.SetActive(true);
+        {
             message.text = textToRender.GetText();
+            gameObject.SetActive(true);
+            blurImage.DOFade(chosenBlurForScreen, fadeDurationForScreen).SetEase(fadeEaseForScreen);
+            message.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
+            
+            if(textToRender == ScreenTexts.Victory) winScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+            else loseScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+            
         }
+
+        
     }
 }
