@@ -27,7 +27,10 @@ namespace UI
                 gameObject.SetActive(false);
                 blurPanel.SetActive(false);
                 message.gameObject.SetActive(false);
-                SceneManager.LoadScene(gameLayers.gameSceneNumber);
+                if(GameManager.Instance.DidTutorial())
+                    SceneManager.LoadScene(gameLayers.gameSceneNumber);
+                else
+                    SceneManager.LoadScene(gameLayers.tutorialSceneNumber);
             }
         }
 
