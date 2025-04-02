@@ -36,6 +36,7 @@ namespace UI
         [SerializeField] private Image winScreen;
         [SerializeField] private Image loseScreen;
         private bool _finishedFade = false;
+        private bool _didTutorial;
 
 
         void Start()
@@ -56,6 +57,7 @@ namespace UI
 
         public void Activate(ScreenTexts textToRender)
         {
+            
             message.text = textToRender.GetText();
             gameObject.SetActive(true);
             blurImage.DOFade(chosenBlurForScreen, fadeDurationForScreen).SetEase(fadeEaseForScreen);
