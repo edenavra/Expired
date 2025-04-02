@@ -119,12 +119,12 @@ TextureImporter:
       name: frame_4_0
       rect:
         serializedVersion: 2
-        x: 411
-        y: 805
-        width: 2732
-        height: 509
+        x: 310
+        y: 756
+        width: 3222
+        height: 563
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -137,33 +137,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: frame_4_1
-      rect:
-        serializedVersion: 2
-        x: 3194
-        y: 1018
-        width: 337
-        height: 157
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8ffa3341834fefb60800000000000000
-      internalID: 7781925727837073400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1f386145681e948ce9c243282adb1358
     internalID: 0
     vertices: []
     indices: 
