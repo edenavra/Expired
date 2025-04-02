@@ -36,5 +36,6 @@ MonoBehaviour:
   flyLayer:
     serializedVersion: 2
     m_Bits: 8192
-  loadingSceneNumber: 0
+  startSceneNumber: 0
   gameSceneNumber: 1
+  tutorialSceneNumber: 2

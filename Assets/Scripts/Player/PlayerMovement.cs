@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 namespace Player
 {
@@ -11,17 +12,25 @@ namespace Player
         [Header("Player Scripts")]
         [SerializeField] private PlayerData playerData;
         
-        private float _currentSpeed;
-        private Rigidbody2D _rb;
         
         [Header("Player Movement")]
+        [SerializeField,ReadOnly] private float currentSpeed;
+        [SerializeField,ReadOnly] private float currentGravity;
+        [SerializeField,ReadOnly] private Vector2 currentMoveInput;
         [SerializeField] private float speed;
         [SerializeField] [Range(0.1f, 3f)] private float playerInitialGravity;
         [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnGravity;
         [SerializeField] [Range(0.1f, 2f)] private float playerHeavyEffectOnSpeed;
         
+        public int FacingDirection { get; private set; }
+        private Rigidbody2D _rb;
+        
         [Header("Player Animation")]
         [SerializeField] private Animator animator;
+        [SerializeField] private RuntimeAnimatorController notSickAnimator;
+        [SerializeField] private AnimatorOverrideController aLittleSickAnimator;
+        [SerializeField] private AnimatorOverrideController mediumSickAnimator;
+        [SerializeField] private AnimatorOverrideController verySickAnimator;
         [SerializeField] [Range(0f, 2f)] private float speedDownFallAniamtion;
         
 
@@ -34,7 +43,47 @@ namespace Player
         void Update()
         {
             Move();
+            Animate();
             ControlPlayerPyhsics();
+        }
+
+        private void Animate()
+        {
+            ChooseAnimationController(playerData.GetCurrentState());
+            animator.SetBool(FallAnimator,false);
+            animator.SetBool(MoveAnimator,false);
+            
+            if (playerData.CurrentPlatform == null && _rb.linearVelocityY < -speedDownFallAniamtion) 
+            {
+                animator.SetBool(FallAnimator,true);
+            }
+            else if (currentMoveInput.x != 0)
+            {
+                animator.SetBool(MoveAnimator,true); 
+                FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
+                Vector3 scale = transform.localScale;
+                scale.x = Mathf.Abs(scale.x) * Mathf.Sign(currentMoveInput.x);
+                transform.localScale = scale;
+            }
+        }
+
+        private void ChooseAnimationController(SickStates currentState)
+        {
+            switch (currentState)
+            {
+                case SickStates.NotSick:
+                    animator.runtimeAnimatorController = notSickAnimator;
+                    break;
+                case SickStates.ALittleSick:
+                    animator.runtimeAnimatorController = aLittleSickAnimator;
+                    break;
+                case SickStates.MediumSick:
+                    animator.runtimeAnimatorController = mediumSickAnimator;
+                    break;
+                case SickStates.VerySick:
+                    animator.runtimeAnimatorController = verySickAnimator;
+                    break;
+            }
         }
 
         private void ControlPlayerPyhsics()
@@ -46,10 +95,11 @@ namespace Player
                 playerData.CurrentPlatform.
                     UpdateOnPlatform(playerData,this,
                         () =>{
-                    _rb.gravityScale = playerInitialGravity + (playerData.PlayerHeavy - playerData.playerInitialHeavy) 
+                    _rb.gravityScale = playerInitialGravity + (playerData.GetCurrentState() - SickStates.NotSick) 
                         * playerHeavyEffectOnGravity;
-                    // we don't want negative physics
+                    // we don't want negative physics in case someone changes inspector values
                     _rb.gravityScale = Mathf.Max(0.1f, _rb.gravityScale);
+                    currentGravity =_rb.gravityScale;
                     return _rb.gravityScale;
                 });
             }
@@ -58,34 +108,26 @@ namespace Player
         private void Move()
         {
             
-            Vector2 moveInput = Vector2.zero;
+            currentMoveInput = Vector2.zero;
             if (Keyboard.current.leftArrowKey.isPressed)
             {
-                moveInput.x -= 1;
+                currentMoveInput.x -= 1;
             }
             else if (Keyboard.current.rightArrowKey.isPressed)
             {
-                moveInput.x += 1;
+                currentMoveInput.x += 1;
             }
             
-            animator.SetBool(FallAnimator,false);
-            animator.SetBool(MoveAnimator,false);
-
-            if (playerData.CurrentPlatform == null && _rb.linearVelocityY < -speedDownFallAniamtion) 
+            if (!playerData.ObstacleInFront)
             {
-                animator.SetBool(FallAnimator,true);
-            }
-            else if (moveInput.x != 0)
-            {
-                animator.SetBool(MoveAnimator,true);
-                Vector3 scale = transform.localScale;
-                scale.x = Mathf.Abs(scale.x) * Mathf.Sign(moveInput.x);
-                transform.localScale = scale;
+                currentSpeed = speed + (SickStates.NotSick - playerData.GetCurrentState()) * playerHeavyEffectOnSpeed;
+                currentSpeed = Mathf.Max(currentSpeed, 0.5f);
+                transform.position += new Vector3(currentMoveInput.x, 0, 0) * ( currentSpeed * Time.deltaTime);
             }
             
-            _currentSpeed = speed + Mathf.Abs(playerData.MaxPlayerHeavy-playerData.PlayerHeavy) * playerHeavyEffectOnSpeed;  
-            transform.position += new Vector3(moveInput.x, 0, 0) * (_currentSpeed * Time.deltaTime);
         }
+
+        
 
         public void StopHorizontalMovement()
         {

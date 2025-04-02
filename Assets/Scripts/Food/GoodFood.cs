@@ -6,7 +6,7 @@ namespace Food
 {
     public class GoodFood: MonoBehaviour,IFood
     {
-        public void Activate(Func<int, int> controlPlayerFat)
+        public void Activate(Func<int, SickStates> controlPlayerFat)
         {
             //Maybe Animation in future 
             Destroy(gameObject);
