@@ -21,7 +21,7 @@ namespace Ovesh
                 transform.position += Vector3.right * (moveSpeed * Time.deltaTime);
                 yield return null;
             }
-        }ע
+        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             PlatfOveshPart moldPart = other.GetComponent<PlatfOveshPart>();
