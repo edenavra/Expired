@@ -13,12 +13,13 @@ namespace UI
 {
     public class ReloadScreen : MonoBehaviour
     {
-        
+        private static readonly int Vector1Ccd8714A = Shader.PropertyToID("Vector1_CCD8714A");
+
         [SerializeField] private GameLayers gameLayers;
         
         
         [Header("Screen Blur Settings")]
-        [SerializeField][Range(0f, 1f)] private float chosenBlurForScreen;
+        [SerializeField][Range(0f, 5f)] private float chosenBlurForScreen;
         [SerializeField] private Ease fadeEaseForScreen = Ease.Linear;
         [SerializeField] private float fadeDurationForScreen;
         
@@ -31,7 +32,7 @@ namespace UI
         [SerializeField] private float fadeDurationForFinalImage;
         
         [Header("Game Objects")]
-        [SerializeField] private Image blurImage; 
+        [SerializeField] private Material blurMaterial; 
         [SerializeField] private TextMeshProUGUI message;
         [SerializeField] private Image winScreen;
         [SerializeField] private Image loseScreen;
@@ -46,34 +47,21 @@ namespace UI
 
         void Start()
         {
+            blurMaterial.SetFloat(Vector1Ccd8714A, 0f);
             GameManager.Instance.UpdateReloadScreen(this);
-            winButton.onClick.AddListener(LoadGamePlayerWon);
-            loseButton.onClick.AddListener(LoadGamePlayerLose);
+            winButton.onClick.AddListener(LoadGame);
+            loseButton.onClick.AddListener(LoadGame);
         }
 
-        private void LoadGamePlayerLose()
+        private void LoadGame()
         {
-            Debug.Log("Loading game player losing...");
-            if (_gameResult != ScreenTexts.Victory && _finishedFade)
-            {
-                if(GameManager.Instance.DidTutorial())
-                    SceneManager.LoadScene(gameLayers.gameSceneNumber);
-                else
-                    SceneManager.LoadScene(gameLayers.tutorialSceneNumber);
-            }
+            blurMaterial.SetFloat(Vector1Ccd8714A, 0f);
+            if(GameManager.Instance.DidTutorial())
+                SceneManager.LoadScene(gameLayers.gameSceneNumber);
+            else
+                SceneManager.LoadScene(gameLayers.tutorialSceneNumber);
         }
-
-        private void LoadGamePlayerWon()
-        {
-            Debug.Log("Game Player Won");
-            if (_gameResult == ScreenTexts.Victory && _finishedFade)
-            {
-                if(GameManager.Instance.DidTutorial())
-                    SceneManager.LoadScene(gameLayers.gameSceneNumber);
-                else
-                    SceneManager.LoadScene(gameLayers.tutorialSceneNumber);
-            }
-        }
+        
 
        
 
@@ -82,21 +70,29 @@ namespace UI
             _gameResult = textToRender;
             message.text = textToRender.GetText();
             gameObject.SetActive(true);
-            blurImage.DOFade(chosenBlurForScreen, fadeDurationForScreen).SetEase(fadeEaseForScreen);
+            blurMaterial.SetFloat(Vector1Ccd8714A, 0f);
+
+            DOTween.To(
+                () => blurMaterial.GetFloat(Vector1Ccd8714A),
+                x => blurMaterial.SetFloat(Vector1Ccd8714A, x),
+                chosenBlurForScreen,
+                fadeDurationForScreen
+            ).SetEase(fadeEaseForScreen);
             
             // message.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
 
             if (textToRender == ScreenTexts.Victory)
             {
                 winObjects.SetActive(true);
-                winScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage).OnComplete(() => _finishedFade = true);
-                winButton.image.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+                winScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+                winButton.image.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage)
+                    .OnComplete(() => winButton.interactable = true);
             }
             else
             {
                 loseObjects.SetActive(true);
-                loseScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage).OnComplete(() => _finishedFade = true);
-                loseButton.image.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+                loseScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+                loseButton.image.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage).OnComplete(() => loseButton.interactable = true);
             }
             
         }

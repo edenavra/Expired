@@ -302,7 +302,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 6761518919760070783}
   m_OnClick:
     m_PersistentCalls:
@@ -434,7 +434,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1570980686443767380}
   m_OnClick:
     m_PersistentCalls:
@@ -537,12 +537,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameLayers: {fileID: 11400000, guid: 81247452ed3ca4cc59a7f9afa7d4a87c, type: 2}
-  chosenBlurForScreen: 0.7
-  fadeEaseForScreen: 24
+  chosenBlurForScreen: 0.45
+  fadeEaseForScreen: 25
   fadeDurationForScreen: 2
   fadeEaseForFinalImage: 28
   fadeDurationForFinalImage: 6
-  blurImage: {fileID: 4158785936496069481}
+  blurMaterial: {fileID: 2100000, guid: 3d39fc6cb9fdb4702a81893d148d7eff, type: 2}
   message: {fileID: 1010484753521706810}
   winScreen: {fileID: 6481184656097097738}
   loseScreen: {fileID: 5312015180193144057}
