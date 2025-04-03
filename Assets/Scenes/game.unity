@@ -16731,13 +16731,14 @@ GameObject:
   - component: {fileID: 1826570101}
   - component: {fileID: 1826570100}
   - component: {fileID: 1826570104}
+  - component: {fileID: 1826570105}
   m_Layer: 6
   m_Name: Ovesh
   m_TagString: Ovesh
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1826570100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16786,17 +16787,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.00000047683716}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.92, y: 0.5}
+    oldSize: {x: 37.83, y: 21.599998}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 21.627575}
   m_EdgeRadius: 0
 --- !u!212 &1826570102
 SpriteRenderer:
@@ -16842,8 +16843,8 @@ SpriteRenderer:
   m_SortingLayerID: 1699812881
   m_SortingLayer: 6
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.05882353, g: 0.34117648, b: 0.003921569, a: 1}
+  m_Sprite: {fileID: -1740465371806981922, guid: b404d5ae9c4a748ceabc6d129c8e491a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -16863,7 +16864,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.23, y: 1.28, z: 0}
-  m_LocalScale: {x: 1.1125, y: 10.207013, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 781730060}
@@ -16903,9 +16904,31 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.44182146, y: 0}
-  m_Size: {x: 1.883638, y: 0.99999994}
+  m_Offset: {x: 0.44182146, y: 0.050556183}
+  m_Size: {x: 1.8836381, y: 21.803406}
   m_Direction: 0
+--- !u!95 &1826570105
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826570099}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2b24d7eae8398425b961c3faacfc8a47, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1875269785
 GameObject:
   m_ObjectHideFlags: 0
