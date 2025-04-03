@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace Ovesh
+namespace Enemies.Ovesh
 {
     public class OveshScript : MonoBehaviour
     {

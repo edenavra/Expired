@@ -1,4 +1,6 @@
 using UnityEngine;
 
-
-public class ReadOnlyAttribute : PropertyAttribute { }
+namespace Attributes
+{
+    public class ReadOnlyAttribute : PropertyAttribute { }
+}

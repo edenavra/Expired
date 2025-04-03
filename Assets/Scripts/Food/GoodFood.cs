@@ -6,11 +6,11 @@ namespace Food
 {
     public class GoodFood: MonoBehaviour,IFood
     {
-        public void Activate(Func<int, SickStates> controlPlayerFat)
+        public void Activate(Func<int, SickStates> controlPlayerSickness)
         {
             //Maybe Animation in future 
             Destroy(gameObject);
-            controlPlayerFat.Invoke(-1);
+            controlPlayerSickness.Invoke(-1);
         }
     }
 }

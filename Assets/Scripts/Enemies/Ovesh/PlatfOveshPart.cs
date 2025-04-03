@@ -1,6 +1,7 @@
 
 using UnityEngine;
-namespace Ovesh
+
+namespace Enemies.Ovesh
 {
     public class PlatfOveshPart : MonoBehaviour
     {

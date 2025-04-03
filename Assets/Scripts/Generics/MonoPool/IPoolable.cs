@@ -1,4 +1,4 @@
-﻿namespace DefaultNamespace.MonoPool
+﻿namespace Generics.MonoPool
 {
     public interface IPoolable
     {

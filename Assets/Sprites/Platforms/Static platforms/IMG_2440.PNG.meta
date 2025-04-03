@@ -116,13 +116,13 @@ TextureImporter:
       name: IMG_2440_0
       rect:
         serializedVersion: 2
-        x: 1541
+        x: 1532
         y: 0
         width: 275
         height: 1026
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 135, y: 43, z: 128, w: 63}
       customData: 
       outline: []
       physicsShape: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: defa1f68b315841d59c9ef889da4aeee
     internalID: 0
     vertices: []
     indices: 

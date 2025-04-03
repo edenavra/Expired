@@ -5574,6 +5574,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1102285520}
     m_Modifications:
+    - target: {fileID: 1162456101209898170, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3237724038012841240, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5654,6 +5658,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+      propertyPath: winButton
+      value: 
+      objectReference: {fileID: 1915535664}
+    - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+      propertyPath: loseButton
+      value: 
+      objectReference: {fileID: 1915535665}
+    - target: {fileID: 4664043448455125009, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8455016908183484302, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
       propertyPath: m_Name
       value: GameEnd
@@ -5668,6 +5684,28 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3237724038012841240, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
   m_PrefabInstance: {fileID: 1915535662}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1915535664 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5241012372994191809, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+  m_PrefabInstance: {fileID: 1915535662}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1915535665 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 546333794206001309, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+  m_PrefabInstance: {fileID: 1915535662}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1981356716
 GameObject:
   m_ObjectHideFlags: 0

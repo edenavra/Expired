@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using DefaultNamespace;
 using UnityEngine;
-namespace DefaultNamespace.MonoPool
+
+namespace Generics.MonoPool
 {
     public class MonoPool<T> : MonoSingleton<MonoPool<T>> where T : MonoBehaviour, IPoolable
     {

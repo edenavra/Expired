@@ -1,35 +1,38 @@
 using System.Collections;
 using UnityEngine;
 
-public class FliesMovement : MonoBehaviour
+namespace Enemies.Flies
 {
-    [SerializeField] private float moveSpeed = 2f;
-    [SerializeField] private float moveDistance = 2f;
-
-    private void Start()
+    public class FliesMovement : MonoBehaviour
     {
-        StartCoroutine(MoveUpAndDown());
-    }
+        [SerializeField] private float moveSpeed = 2f;
+        [SerializeField] private float moveDistance = 2f;
 
-    private IEnumerator MoveUpAndDown()
-    {
-        Vector3 startPosition = transform.position;
-        Vector3 upPosition = startPosition + transform.up * moveDistance;
-        Vector3 downPosition = startPosition - transform.up * moveDistance;
-
-        while (true)
+        private void Start()
         {
-            yield return MoveToPosition(upPosition);
-            yield return MoveToPosition(downPosition);
+            StartCoroutine(MoveUpAndDown());
         }
-    }
 
-    private IEnumerator MoveToPosition(Vector3 targetPosition)
-    {
-        while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
+        private IEnumerator MoveUpAndDown()
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
-            yield return null;
+            Vector3 startPosition = transform.position;
+            Vector3 upPosition = startPosition + transform.up * moveDistance;
+            Vector3 downPosition = startPosition - transform.up * moveDistance;
+
+            while (true)
+            {
+                yield return MoveToPosition(upPosition);
+                yield return MoveToPosition(downPosition);
+            }
+        }
+
+        private IEnumerator MoveToPosition(Vector3 targetPosition)
+        {
+            while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
+            {
+                transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+                yield return null;
+            }
         }
     }
 }
