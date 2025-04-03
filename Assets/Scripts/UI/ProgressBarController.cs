@@ -13,7 +13,8 @@ public class ProgressBarController : MonoBehaviour
     [SerializeField] private RectTransform progressBar;
 
     [SerializeField] private Image playerProgressBar; 
-    [SerializeField] private Image moldProgressBar;   
+    [SerializeField] private Image moldProgressBar;
+    [SerializeField] private Image sliderBorder;
 
     private float startX;
     private float endX;
@@ -25,8 +26,10 @@ public class ProgressBarController : MonoBehaviour
         endX = prize.position.x;  
         totalDistance = endX - startX; 
 
-        moldIcon.anchoredPosition = new Vector2(0, moldIcon.anchoredPosition.y);
-        prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width, prizeIcon.anchoredPosition.y); 
+        moldIcon.anchoredPosition = new Vector2(30, moldIcon.anchoredPosition.y);
+        prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width-30, prizeIcon.anchoredPosition.y); 
+        sliderBorder.rectTransform.sizeDelta = progressBar.sizeDelta;
+        sliderBorder.rectTransform.anchoredPosition = progressBar.anchoredPosition;
     }
 
     void Update()
@@ -40,7 +43,7 @@ public class ProgressBarController : MonoBehaviour
         float moldProgress = Mathf.Clamp01((mold.position.x - startX) / totalDistance);
 
         playerIcon.anchoredPosition = new Vector2(playerProgress * progressBar.rect.width, playerIcon.anchoredPosition.y);
-        moldIcon.anchoredPosition = new Vector2(moldProgress * progressBar.rect.width, moldIcon.anchoredPosition.y);
+        moldIcon.anchoredPosition = new Vector2(moldProgress * progressBar.rect.width+30, moldIcon.anchoredPosition.y);
 
         playerProgressBar.fillAmount = playerProgress;
         moldProgressBar.fillAmount = moldProgress;
@@ -48,7 +51,7 @@ public class ProgressBarController : MonoBehaviour
     
     void LateUpdate()
     {
-        prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width, prizeIcon.anchoredPosition.y);
+        prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width-30, prizeIcon.anchoredPosition.y);
     }
 
 }
