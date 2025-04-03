@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6a442245e5865c7459d45d1a98a0126c
+guid: 14ad5c02eb695b24598e805b2211afbb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7860647051910750711
-    second: Winrestart-Hover@2x_0
+      213: -6840119539893437215
+    second: Loserestart-Idle@3x_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Winrestart-Hover@2x_0
+      name: Loserestart-Idle@3x_0
       rect:
         serializedVersion: 2
-        x: 98
-        y: 587
-        width: 2125
-        height: 1388
+        x: 505
+        y: 106
+        width: 3474
+        height: 2273
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 90e532e572f59e290800000000000000
-      internalID: -7860647051910750711
+      spriteID: 1ec717bd4830311a0800000000000000
+      internalID: -6840119539893437215
       vertices: []
       indices: 
       edges: []
@@ -134,8 +134,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Winrestart-Hover@2x_0: -7860647051910750711
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
