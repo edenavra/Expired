@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Winrestart-Hover@2x_0: -7860647051910750711
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
