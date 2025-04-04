@@ -1131,9 +1131,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 118517964}
     m_Modifications:
+    - target: {fileID: 67318030353782597, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3448966779518188231, guid: 249b0e7b537d7024ea5b15b92905c0d8, type: 3}
+    - target: {fileID: 67318030353782597, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 67318030353782597, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 67318030353782597, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 249477496634703965, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_Radius
+      value: 3.8849115
+      objectReference: {fileID: 0}
+    - target: {fileID: 249477496634703965, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.17362437
+      objectReference: {fileID: 0}
     - target: {fileID: 639876067675111516, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
       propertyPath: m_Name
       value: Bad Food (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.12
       objectReference: {fileID: 0}
     - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1174,6 +1210,10 @@ PrefabInstance:
     - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1413,6 +1453,7 @@ MonoBehaviour:
   progressBar: {fileID: 346219780}
   playerProgressBar: {fileID: 1981356718}
   moldProgressBar: {fileID: 1357990733}
+  sliderBorder: {fileID: 0}
 --- !u!1001 &490100374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3244,6 +3285,18 @@ PrefabInstance:
       value: Good Food (1)
       objectReference: {fileID: 0}
     - target: {fileID: 4574473211405256661, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574473211405256661, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574473211405256661, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574473211405256661, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
       propertyPath: m_LocalPosition.x
       value: 44.34
       objectReference: {fileID: 0}
@@ -3283,6 +3336,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4574473211405256661, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179065837383428787, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6560408858880863028, guid: cb3bda9ec48c75b46802a11d6dccb404, type: 3}
+    - target: {fileID: 6179065837383428787, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179065837383428787, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179065837383428787, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6179065837383428787, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
       propertyPath: m_SortingLayer
       value: 4
@@ -3290,6 +3363,14 @@ PrefabInstance:
     - target: {fileID: 6179065837383428787, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
       propertyPath: m_SortingLayerID
       value: 485394083
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772572757065431036, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_Radius
+      value: 3.8052082
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772572757065431036, guid: 2f7d8b19eaff8bb4eb7e166e55f27bea, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.116650276
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
