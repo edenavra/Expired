@@ -20,39 +20,60 @@ public class ProgressBarController : MonoBehaviour
     private float endX;
     private float totalDistance;
 
+    private bool moldIsActive = false;
+
     void Start()
     {
-        startX = mold.position.x;  
-        endX = prize.position.x;  
-        totalDistance = endX - startX; 
+        startX = (mold != null && mold.gameObject.activeInHierarchy) ? mold.position.x : 0f;
+        endX = prize.position.x;
+        totalDistance = endX - startX;
 
-        moldIcon.anchoredPosition = new Vector2(30, moldIcon.anchoredPosition.y);
-        prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width-30, prizeIcon.anchoredPosition.y); 
+        if (prizeIcon != null)
+            prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width - 30, prizeIcon.anchoredPosition.y);
+
+        if (moldIcon != null)
+            moldIcon.anchoredPosition = new Vector2(30, moldIcon.anchoredPosition.y);
+
         sliderBorder.rectTransform.sizeDelta = progressBar.sizeDelta;
         sliderBorder.rectTransform.anchoredPosition = progressBar.anchoredPosition;
+
+        moldIsActive = mold != null && mold.gameObject.activeInHierarchy;
     }
 
     void Update()
     {
+        if (!moldIsActive && mold != null && mold.gameObject.activeInHierarchy)
+        {
+            moldIsActive = true;
+            startX = mold.position.x;
+            totalDistance = endX - startX;
+        }
+
         UpdateProgress();
     }
 
     void UpdateProgress()
     {
         float playerProgress = Mathf.Clamp01((player.position.x - startX) / totalDistance);
-        float moldProgress = Mathf.Clamp01((mold.position.x - startX) / totalDistance);
-
         playerIcon.anchoredPosition = new Vector2(playerProgress * progressBar.rect.width, playerIcon.anchoredPosition.y);
-        moldIcon.anchoredPosition = new Vector2(moldProgress * progressBar.rect.width+30, moldIcon.anchoredPosition.y);
-
         playerProgressBar.fillAmount = playerProgress;
-        moldProgressBar.fillAmount = moldProgress;
+
+        if (moldIsActive)
+        {
+            float moldProgress = Mathf.Clamp01((mold.position.x - startX) / totalDistance);
+            moldIcon.anchoredPosition = new Vector2(moldProgress * progressBar.rect.width, moldIcon.anchoredPosition.y);
+            moldProgressBar.fillAmount = moldProgress;
+        }
+        else
+        {
+            moldIcon.anchoredPosition = new Vector2(30, moldIcon.anchoredPosition.y);
+            moldProgressBar.fillAmount = 0;
+        }
     }
-    
+
     void LateUpdate()
     {
-        prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width-30, prizeIcon.anchoredPosition.y);
+        if (prizeIcon != null)
+            prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width - 30, prizeIcon.anchoredPosition.y);
     }
-
 }
-
