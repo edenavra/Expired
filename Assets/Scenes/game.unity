@@ -1897,6 +1897,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SPlatfOvesh3
       objectReference: {fileID: 0}
+    - target: {fileID: 8618520643249857230, guid: 11dfe2e1934af4c5c9f7578547ff5c29, type: 3}
+      propertyPath: m_Size.x
+      value: 18.964125
+      objectReference: {fileID: 0}
+    - target: {fileID: 8618520643249857230, guid: 11dfe2e1934af4c5c9f7578547ff5c29, type: 3}
+      propertyPath: m_Offset.x
+      value: 10.057752
+      objectReference: {fileID: 0}
     - target: {fileID: 9194903470818716056, guid: 11dfe2e1934af4c5c9f7578547ff5c29, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.025
