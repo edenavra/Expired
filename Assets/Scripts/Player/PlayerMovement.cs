@@ -92,7 +92,6 @@ namespace Player
             
             if (playerData.CurrentPlatform != null)
             {
-                Debug.Log("entered!");
                 playerData.CurrentPlatform.
                     UpdateOnPlatform(playerData,this,
                         () =>{

@@ -16,7 +16,6 @@ namespace Platform
 
         public void UpdateOnPlatform(PlayerData playerData, PlayerMovement playerMovement, Func<float> changePlayerPhysics)
         {
-            Debug.Log("entered!");
             changePlayerPhysics.Invoke();            
         }
 
