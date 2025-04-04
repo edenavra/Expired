@@ -90,7 +90,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1820805417657644080
 RectTransform:
   m_ObjectHideFlags: 0
@@ -466,7 +466,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3876018435373349351
 RectTransform:
   m_ObjectHideFlags: 0
@@ -539,9 +539,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameLayers: {fileID: 11400000, guid: 81247452ed3ca4cc59a7f9afa7d4a87c, type: 2}
-  chosenBlurForScreen: 0.45
-  fadeEaseForScreen: 25
-  fadeDurationForScreen: 2
+  chosenBlurForScreen: 1.09
+  fadeEaseForScreen: 19
+  fadeDurationForScreen: 1
   fadeEaseForFinalImage: 28
   fadeDurationForFinalImage: 6
   blurMaterial: {fileID: 2100000, guid: 3d39fc6cb9fdb4702a81893d148d7eff, type: 2}

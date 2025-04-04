@@ -40,7 +40,6 @@ namespace UI
         [SerializeField] private Button loseButton;
         [SerializeField] private GameObject winObjects;
         [SerializeField] private GameObject loseObjects;
-        private bool _finishedFade = false;
         private bool _didTutorial;
         private ScreenTexts _gameResult;
 
