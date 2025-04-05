@@ -1,4 +1,5 @@
 using Attributes;
+using Food;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -9,7 +10,9 @@ namespace Player
     {
         private static readonly int FallAnimator = Animator.StringToHash("fall");
         private static readonly int MoveAnimator = Animator.StringToHash("move");
-        
+        private static readonly int Bad = Animator.StringToHash("Bad");
+        private static readonly int Good = Animator.StringToHash("Good");
+
         [Header("Player Scripts")]
         [SerializeField] private PlayerData playerData;
         
@@ -33,6 +36,7 @@ namespace Player
         [SerializeField] private AnimatorOverrideController mediumSickAnimator;
         [SerializeField] private AnimatorOverrideController verySickAnimator;
         [SerializeField] [Range(0f, 2f)] private float speedDownFallAniamtion;
+        [SerializeField] private Animator sparkAnimator;
         
 
 
@@ -138,6 +142,19 @@ namespace Player
         public void GoDown()
         {
             _rb.linearVelocityY = Vector2.down.y;
+        }
+
+        public void AnimateFoodEffect(IFood food)
+        {
+            int type = food.GetFoodType();
+            if (type >= 0)
+            {
+                sparkAnimator.SetTrigger(Bad);
+            }
+            else
+            {
+                sparkAnimator.SetTrigger(Good);
+            }
         }
     }
 }

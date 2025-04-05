@@ -12,5 +12,10 @@ namespace Food
             Destroy(gameObject);
             controlPlayerSickness.Invoke(-1);
         }
+
+        public int GetFoodType()
+        {
+            return -1;
+        }
     }
 }

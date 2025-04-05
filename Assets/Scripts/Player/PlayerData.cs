@@ -183,7 +183,10 @@ namespace Player
             if ((1 << other.gameObject.layer & gameLayers.foodLayer) != 0)
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
-                food.Activate((int addValue) => currentState = (SickStates) Mathf.Clamp((int)currentState + addValue, 0, (int)SickStates.VerySick));
+                playerMovement.AnimateFoodEffect(food);
+                food.Activate((int addValue)
+                    => currentState =
+                        (SickStates) Mathf.Clamp((int)currentState + addValue, 0, (int)SickStates.VerySick));
                 UpdateFoodBar();
             }
         }

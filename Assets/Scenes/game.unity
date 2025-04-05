@@ -2412,6 +2412,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
   m_PrefabInstance: {fileID: 6452724735703822996}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &302496682 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3747845280741193611, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+  m_PrefabInstance: {fileID: 3599731558813202352}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &329364034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9960,6 +9965,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2162154551220353993, guid: fbf38408161334aea95b2476baf5ef8b, type: 3}
   m_PrefabInstance: {fileID: 7583236539611020940}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1305303154 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2043857469204326459, guid: fbf38408161334aea95b2476baf5ef8b, type: 3}
+  m_PrefabInstance: {fileID: 7583236539611020940}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acb4b481348c40f99f47342ccfa88ffe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1318902491 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4693543918986413301, guid: 7abd0c15d2a4a4fd5b6cbbc866397595, type: 3}
@@ -15699,6 +15715,18 @@ PrefabInstance:
     - target: {fileID: 2105421609527302868, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103430897925109515, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: sparkAnimator
+      value: 
+      objectReference: {fileID: 302496682}
+    - target: {fileID: 7331741668082441579, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: foodBar
+      value: 
+      objectReference: {fileID: 1305303154}
+    - target: {fileID: 8158777503227420896, guid: d4509ac8441084ab5aac63fc0fb2bfdf, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
