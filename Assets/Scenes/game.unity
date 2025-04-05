@@ -2222,7 +2222,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 1.210252}
+  m_Offset: {x: -0.010240406, y: 1.210252}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2232,7 +2232,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.2851411}
+  m_Size: {x: 0.9795192, y: 0.285141}
   m_EdgeRadius: 0
 --- !u!212 &254594347
 SpriteRenderer:
@@ -3932,7 +3932,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 3d39fc6cb9fdb4702a81893d148d7eff, type: 2}
     - target: {fileID: 4561133173887449598, guid: d882dc2424e2ab142a2bb5b02bc99d8b, type: 3}
       propertyPath: m_Size.x
-      value: 4.147973
+      value: 4.376854
       objectReference: {fileID: 0}
     - target: {fileID: 4561133173887449598, guid: d882dc2424e2ab142a2bb5b02bc99d8b, type: 3}
       propertyPath: m_Size.y
@@ -3940,7 +3940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4561133173887449598, guid: d882dc2424e2ab142a2bb5b02bc99d8b, type: 3}
       propertyPath: m_Offset.x
-      value: 0.00000047683716
+      value: 0.061806202
       objectReference: {fileID: 0}
     - target: {fileID: 4561133173887449598, guid: d882dc2424e2ab142a2bb5b02bc99d8b, type: 3}
       propertyPath: m_Offset.y
@@ -8874,7 +8874,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.024551392, y: 0.79}
+  m_Offset: {x: 0.024551392, y: 0.612751}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -8884,7 +8884,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 150.41623, y: 11.88047}
+  m_Size: {x: 150.41623, y: 12.05}
   m_EdgeRadius: 0
 --- !u!212 &1174603541
 SpriteRenderer:
@@ -11247,7 +11247,7 @@ Transform:
   m_GameObject: {fileID: 1576059838}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 72.694534, y: 0.6869986, z: -2.0094516}
+  m_LocalPosition: {x: 8.153099, y: 0.48474932, z: -2.0094516}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
