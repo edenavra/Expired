@@ -77,8 +77,8 @@ namespace Player
         private void UpdateColliderFields()
         {
             _centerOfCollider = _col.bounds.center;
-            _left = _centerOfCollider + new Vector2(-_width / 2f,0);
-            _right = _centerOfCollider + new Vector2(_width / 2f,0);
+            _left = _centerOfCollider + new Vector2(-_width / 3f,0);
+            _right = _centerOfCollider + new Vector2(_width / 3f,0);
             _direction = new Vector2(playerMovement.FacingDirection,0);
         }
 
