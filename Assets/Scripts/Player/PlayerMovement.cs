@@ -38,6 +38,7 @@ namespace Player
 
         public void Start()
         {
+            
             _rb = GetComponent<Rigidbody2D>();
         }
     
