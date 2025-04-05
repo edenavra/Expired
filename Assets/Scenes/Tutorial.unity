@@ -1440,17 +1440,53 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fly
       objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Size.x
+      value: 12.598206
+      objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Size.y
+      value: 11.344355
+      objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.1567316
+      objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.36572647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_FlipY
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.61765337
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.61765337
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.61765337
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1491,6 +1527,10 @@ PrefabInstance:
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3351,7 +3391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1493102985223253091, guid: 79f7ce28e9fa0be4a9630ddc01b2945a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8
+      value: 2.52
       objectReference: {fileID: 0}
     - target: {fileID: 1493102985223253091, guid: 79f7ce28e9fa0be4a9630ddc01b2945a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4674,7 +4714,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4190749510380153982, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.65
+      value: -3.6
       objectReference: {fileID: 0}
     - target: {fileID: 4190749510380153982, guid: 505bc5980dbfb8d4184f0d0af3395e32, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7026,17 +7066,45 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fly (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Size.x
+      value: 12.075766
+      objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Size.y
+      value: 9.881486
+      objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.10448766
+      objectReference: {fileID: 0}
+    - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.365726
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.61765337
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.61765337
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.61765337
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7077,6 +7145,10 @@ PrefabInstance:
     - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6793411335206911898, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
