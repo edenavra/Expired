@@ -208,8 +208,8 @@ MonoBehaviour:
   gameLayers: {fileID: 11400000, guid: 81247452ed3ca4cc59a7f9afa7d4a87c, type: 2}
   ceilingCheckDistance: 1.1
   platformBeneathCheckDistance: 1.6
-  inFrontChekcingDistance: 0.5
-  inFrontRaycastBoxWidth: 0
+  inFrontChekcingDistance: 0.3
+  inFrontRaycastBoxWidth: 0.1
   foodBar: {fileID: 0}
 --- !u!95 &7489967329716307456
 Animator:
