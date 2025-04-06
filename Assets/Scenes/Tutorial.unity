@@ -247,7 +247,7 @@ Transform:
   m_GameObject: {fileID: 3950429}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 49.8, y: 6.99, z: 0}
+  m_LocalPosition: {x: 49.8, y: 9.3, z: 0}
   m_LocalScale: {x: 179.946, y: 0.11769532, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1472,6 +1472,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.36572647
       objectReference: {fileID: 0}
+    - target: {fileID: 1679211189861764786, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: moveSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_FlipX
       value: 1
@@ -2028,6 +2032,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1102285520}
     m_Modifications:
+    - target: {fileID: 118037716387999331, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7371427703474310482, guid: a3c36428139ef4f0e96e8f92c11bf79c, type: 3}
+    - target: {fileID: 646913076491256718, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 19.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 646913076491256718, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 1226809660418683143, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
       propertyPath: m_Name
       value: ProgressBar
@@ -2598,7 +2614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4084056363659970119, guid: efad3289f63ad4d88a1e65fc94e56519, type: 3}
       propertyPath: moveSpeed
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8942176776812256112, guid: efad3289f63ad4d88a1e65fc94e56519, type: 3}
       propertyPath: m_LocalScale.x
@@ -2610,7 +2626,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8942176776812256112, guid: efad3289f63ad4d88a1e65fc94e56519, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 76
+      value: 85.15
       objectReference: {fileID: 0}
     - target: {fileID: 8942176776812256112, guid: efad3289f63ad4d88a1e65fc94e56519, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7147,6 +7163,10 @@ PrefabInstance:
     - target: {fileID: 958378164863884804, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_Offset.y
       value: 0.365726
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679211189861764786, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
+      propertyPath: moveSpeed
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 4220907875438966774, guid: 50022e317fed2a149928d62b33f864b0, type: 3}
       propertyPath: m_Color.b
