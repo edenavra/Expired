@@ -2028,6 +2028,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1102285520}
     m_Modifications:
+    - target: {fileID: 118037716387999331, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7371427703474310482, guid: a3c36428139ef4f0e96e8f92c11bf79c, type: 3}
+    - target: {fileID: 646913076491256718, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 19.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 646913076491256718, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 1226809660418683143, guid: 47ab2c17abc1442878e96c09990c4f18, type: 3}
       propertyPath: m_Name
       value: ProgressBar
