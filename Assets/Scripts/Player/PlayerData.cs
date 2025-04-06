@@ -186,7 +186,7 @@ namespace Player
                 playerMovement.AnimateFoodEffect(food);
                 food.Activate((int addValue)
                     => currentState =
-                        (SickStates) Mathf.Clamp((int)currentState + addValue, 0, (int)SickStates.VerySick));
+                        (SickStates) Mathf.Clamp((int)currentState + addValue, (int)SickStates.NotSick, (int)SickStates.VerySick));
                 UpdateFoodBar();
             }
         }

@@ -7,16 +7,18 @@ namespace Enemies.Ovesh
     {
         [SerializeField] private float moveSpeed = 2f;
         [SerializeField] private float waitTime = 5f;
+        private bool _continueMove;
 
         private void Start()
         {
+            _continueMove = true;
             StartCoroutine(MoveAfterDelay());
         }
 
         private IEnumerator MoveAfterDelay()
         {
             yield return new WaitForSeconds(waitTime);
-            while (true)
+            while (_continueMove)
             {
                 transform.position += Vector3.right * (moveSpeed * Time.deltaTime);
                 yield return null;
@@ -39,6 +41,11 @@ namespace Enemies.Ovesh
             {
                 moldPart.Grow();
             }
+        }
+
+        public void StopMove()
+        {
+            _continueMove = false;
         }
     }
 }

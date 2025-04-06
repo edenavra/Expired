@@ -15,11 +15,11 @@ namespace UI
         {
             return screenText switch
             {
-                ScreenTexts.OveshGotPlayer => "Game Over! Ovesh got you! Press enter to play again",
+                ScreenTexts.OveshGotPlayer => "אוי לא! תצטרך להיות זריז יותר :)",
                 ScreenTexts.Victory => "You Won! Press enter to play again",
                 ScreenTexts.PlayerIsTooHeavy => "אכלת יותר מידי מאכלים עם עובש :)",
-                ScreenTexts.PlayerFall => "Game Over! You slipped off! Press enter to play again",
-                ScreenTexts.PlayerFlewTooHigh => "Game Over! You flew too high! Press enter to play again",
+                ScreenTexts.PlayerFall => "החלקת :)",
+                ScreenTexts.PlayerFlewTooHigh => "פגעת בתקרה :)",
                 _ => ""
             };
         }

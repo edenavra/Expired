@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using DG.Tweening;
+using Enemies.Ovesh;
 using Microsoft.Unity.VisualStudio.Editor;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
@@ -43,6 +44,7 @@ namespace UI
         [SerializeField] private Button loseButton;
         [SerializeField] private GameObject winObjects;
         [SerializeField] private GameObject loseObjects;
+        [SerializeField] private OveshScript oveshScript;
         private bool _didTutorial;
 
 
@@ -71,7 +73,7 @@ namespace UI
         {
             
             
-            
+            oveshScript.StopMove();
             blurMaterial.SetFloat(Vector1Ccd8714A, 0f);
 
             DOTween.To(
