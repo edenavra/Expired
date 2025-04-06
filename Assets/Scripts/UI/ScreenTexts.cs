@@ -6,7 +6,6 @@ namespace UI
         Victory,
         PlayerIsTooHeavy,
         PlayerFall,
-        // FlyGotPlayer,
         PlayerFlewTooHigh
     }
 
@@ -18,9 +17,8 @@ namespace UI
             {
                 ScreenTexts.OveshGotPlayer => "Game Over! Ovesh got you! Press enter to play again",
                 ScreenTexts.Victory => "You Won! Press enter to play again",
-                ScreenTexts.PlayerIsTooHeavy => "Game Over! You are too Heavy! Press enter to play again",
+                ScreenTexts.PlayerIsTooHeavy => "אכלת יותר מידי מאכלים עם עובש :)",
                 ScreenTexts.PlayerFall => "Game Over! You slipped off! Press enter to play again",
-                // ScreenTexts.FlyGotPlayer => "Game Over! Fly Got you! Press enter to play again",
                 ScreenTexts.PlayerFlewTooHigh => "Game Over! You flew too high! Press enter to play again",
                 _ => ""
             };

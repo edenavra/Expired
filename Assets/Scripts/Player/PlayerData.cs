@@ -30,6 +30,8 @@ namespace Player
         private bool _hasFloorHit;
         [Header("In Front Check")]
         [SerializeField] private float inFrontChekcingDistance;
+
+        [SerializeField] private float inFrontRaycastBoxWidth;
         public bool ObstacleInFront { get; private set; }
         public IPlatform CurrentPlatform { get; private set; }
         
@@ -42,19 +44,18 @@ namespace Player
         private bool _isLeftAbove;
         private float _width;
         private float _height;
-        private Vector2 _bottom;
-        private Vector2 _top;
         private Vector2 _direction;
-        private bool _hitMidInFrontBool;
-        private bool _hitTopInFrontBool;
-        private bool _hitBottomInFrontBool;
+        private Vector2 _centerOfCollider;
+        private BoxCollider2D _col;
+        private Vector2 _inFrontBoxSize;
 
 
         public void Awake()
         {
-            BoxCollider2D col = GetComponent<BoxCollider2D>(); 
-            _width = col.size.x * transform.localScale.x;
-            _height = col.size.y * transform.localScale.y;
+            _col = GetComponent<BoxCollider2D>(); 
+            _centerOfCollider = _col.bounds.center;
+            _width = _col.bounds.size.x;
+            _height = _col.bounds.size.y;
         }
         private void Start()
         {
@@ -68,52 +69,39 @@ namespace Player
         
         void Update()
         {
+            UpdateColliderFields();
             CheckPlatformBelowAndAbove();
             CheckPlatformObstacleInFront();
         }
 
+        private void UpdateColliderFields()
+        {
+            _centerOfCollider = _col.bounds.center;
+            _left = _centerOfCollider + new Vector2(-_width / 3f,0);
+            _right = _centerOfCollider + new Vector2(_width / 3f,0);
+            _direction = new Vector2(playerMovement.FacingDirection,0);
+        }
+
         private void CheckPlatformObstacleInFront()
         {
-            _bottom = (Vector2)transform.position + new Vector2(0, -_height / 4);
-            _top = (Vector2)transform.position + new Vector2(0, _height / 4);
-            _direction = new Vector2(playerMovement.FacingDirection,0);
-            // Checks if there's a obstacle/platform in front of player
-            RaycastHit2D hitTopInFront = Physics2D.Raycast(
-                _top,
-                _direction,
-                inFrontChekcingDistance,
+            _inFrontBoxSize = new Vector2(inFrontRaycastBoxWidth,_height);
+            RaycastHit2D hit = Physics2D.BoxCast(
+                _centerOfCollider,      
+                _inFrontBoxSize,        
+                0f,          
+                _direction,   
+                inFrontChekcingDistance,    
                 gameLayers.platformLayer | gameLayers.obstacleLayer
             );
             
-            RaycastHit2D hitMidInFront = Physics2D.Raycast(
-                transform.position,
-                _direction,
-                inFrontChekcingDistance,
-                gameLayers.platformLayer | gameLayers.obstacleLayer
-            );
-            
-            RaycastHit2D hitBottomInFront = Physics2D.Raycast(
-                _bottom,
-                _direction,
-                inFrontChekcingDistance,
-                gameLayers.platformLayer | gameLayers.obstacleLayer
-            );
-
-            _hitMidInFrontBool = hitMidInFront.collider != null;
-            _hitTopInFrontBool = hitTopInFront.collider != null;
-            _hitBottomInFrontBool = hitBottomInFront.collider != null;
-            
-            ObstacleInFront = _hitMidInFrontBool || _hitTopInFrontBool || _hitBottomInFrontBool;
-            
-            
+            ObstacleInFront = hit.collider != null;
         }
 
 
         private void CheckPlatformBelowAndAbove()
         {
             // 1) Check if there's a ceiling above
-            _left = (Vector2)transform.position + new Vector2(-_width / 2f,0);
-            _right = (Vector2)transform.position + new Vector2(_width / 2f,0);
+            
             RaycastHit2D hitLeft = Physics2D.Raycast(
                 _left,
                 Vector2.up,
@@ -183,12 +171,11 @@ namespace Player
             Gizmos.DrawLine(currentRaycastStartingPosition , currentRaycastStartingPosition + Vector3.down * platformBeneathCheckDistance);
             
             //in front gizmos
-            Gizmos.color = _hitBottomInFrontBool ? Color.green : Color.red;
-            Gizmos.DrawLine(_bottom, (Vector3)_bottom + (Vector3)_direction * inFrontChekcingDistance);
-            Gizmos.color = _hitMidInFrontBool ? Color.green : Color.red;
-            Gizmos.DrawLine(transform.position, transform.position + (Vector3)_direction * inFrontChekcingDistance);
-            Gizmos.color = _hitTopInFrontBool ? Color.green : Color.red;
-            Gizmos.DrawLine(_top, (Vector3)_top + (Vector3)_direction * inFrontChekcingDistance);
+            Gizmos.color = ObstacleInFront ? Color.green : Color.red;
+            Vector2 castEnd = _centerOfCollider + _direction * inFrontChekcingDistance;
+            Gizmos.DrawCube(castEnd, _inFrontBoxSize);
+            Gizmos.color = Color.black;
+            Gizmos.DrawWireCube(castEnd, _inFrontBoxSize);
         }
 
         public void OnTriggerEnter2D(Collider2D other)
@@ -196,7 +183,10 @@ namespace Player
             if ((1 << other.gameObject.layer & gameLayers.foodLayer) != 0)
             {
                 IFood food = other.gameObject.GetComponent<IFood>();
-                food.Activate((int addValue) => currentState = (SickStates) Mathf.Clamp((int)currentState + addValue, 0, (int)SickStates.VerySick));
+                playerMovement.AnimateFoodEffect(food);
+                food.Activate((int addValue)
+                    => currentState =
+                        (SickStates) Mathf.Clamp((int)currentState + addValue, 0, (int)SickStates.VerySick));
                 UpdateFoodBar();
             }
         }
@@ -220,11 +210,6 @@ namespace Player
             if ((1 << collision.gameObject.layer & gameLayers.oveshLayer) != 0)
                 FinishGame(ScreenTexts.OveshGotPlayer);
             
-            // if ((1 << collision.gameObject.layer & gameLayers.flyLayer) != 0)
-            // {
-            //     collision.gameObject.SetActive(false);
-            //     FinishGame(ScreenTexts.FlyGotPlayer);
-            // }
             if ((1 << collision.gameObject.layer & gameLayers.trophyLayer) != 0)
             {
                 collision.gameObject.SetActive(false);

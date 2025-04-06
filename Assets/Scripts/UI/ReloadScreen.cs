@@ -23,9 +23,9 @@ namespace UI
         [SerializeField] private Ease fadeEaseForScreen = Ease.Linear;
         [SerializeField] private float fadeDurationForScreen;
         
-        // [Header("Message Blur Settings")]
-        // [SerializeField] private Ease fadeEaseForMessage = Ease.Linear;
-        // [SerializeField] private float fadeDurationForMessage;
+        [Header("Message Blur Settings")]
+        [SerializeField] private Ease fadeEaseForMessage = Ease.Linear;
+        [SerializeField] private float fadeDurationForMessage;
         
         [Header("Winnig/Losing Image Blur Settings")]
         [SerializeField] private Ease fadeEaseForFinalImage = Ease.Linear;
@@ -33,7 +33,10 @@ namespace UI
         
         [Header("Game Objects")]
         [SerializeField] private Material blurMaterial; 
-        [SerializeField] private TextMeshProUGUI message;
+        [SerializeField] private TextMeshProUGUI loseMessage;
+        [SerializeField] private TextMeshProUGUI winMessage;
+        [SerializeField] private Image winLettering;
+        [SerializeField] private Image loseLettering;
         [SerializeField] private Image winScreen;
         [SerializeField] private Image loseScreen;
         [SerializeField] private Button winButton;
@@ -41,7 +44,6 @@ namespace UI
         [SerializeField] private GameObject winObjects;
         [SerializeField] private GameObject loseObjects;
         private bool _didTutorial;
-        private ScreenTexts _gameResult;
 
 
         void Start()
@@ -66,9 +68,9 @@ namespace UI
 
         public void Activate(ScreenTexts textToRender)
         {
-            _gameResult = textToRender;
-            message.text = textToRender.GetText();
-            gameObject.SetActive(true);
+            
+            
+            
             blurMaterial.SetFloat(Vector1Ccd8714A, 0f);
 
             DOTween.To(
@@ -78,22 +80,51 @@ namespace UI
                 fadeDurationForScreen
             ).SetEase(fadeEaseForScreen);
             
-            // message.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
+            
 
+            
             if (textToRender == ScreenTexts.Victory)
             {
-                winObjects.SetActive(true);
-                winScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
-                winButton.image.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage)
-                    .OnComplete(() => winButton.interactable = true);
+                ShowEndScreen(
+                    winObjects,
+                    winMessage,
+                    winLettering,
+                    winScreen,
+                    winButton,
+                    textToRender.GetText()
+                );
             }
             else
             {
-                loseObjects.SetActive(true);
-                loseScreen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
-                loseButton.image.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage).OnComplete(() => loseButton.interactable = true);
+                ShowEndScreen(
+                    loseObjects,
+                    loseMessage,
+                    loseLettering,
+                    loseScreen,
+                    loseButton,
+                    textToRender.GetText()
+                );
             }
             
+        }
+        
+        private void ShowEndScreen(
+            GameObject objectsToShow,
+            TextMeshProUGUI messageText,
+            Image lettering,
+            Image screen,
+            Button button,
+            string message
+        )
+        {
+            objectsToShow.SetActive(true);
+            messageText.text = message;
+            messageText.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
+            lettering.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
+            screen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
+            button.image.DOFade(1f, fadeDurationForFinalImage)
+                .SetEase(fadeEaseForFinalImage)
+                .OnComplete(() => button.interactable = true);
         }
 
         

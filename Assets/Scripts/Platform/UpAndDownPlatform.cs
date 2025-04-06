@@ -12,7 +12,8 @@ namespace Platform
         [SerializeField] private float jumpForce;
         [SerializeField] private float timeUntilStart;
         private float _currentTimeUntilStart;
-        
+        [SerializeField] private float PlayerMoveInExit;
+
 
         void Awake()
         {
@@ -53,7 +54,7 @@ namespace Platform
 
         public void OnPlatformExit(PlayerMovement playerMovement)
         {
-            playerMovement.GoDown();
+            playerMovement.GoDown(PlayerMoveInExit);
             _rb.linearVelocityY = 0f;
             //in future
         }

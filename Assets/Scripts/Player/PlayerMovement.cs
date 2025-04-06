@@ -1,4 +1,5 @@
 using Attributes;
+using Food;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -9,7 +10,9 @@ namespace Player
     {
         private static readonly int FallAnimator = Animator.StringToHash("fall");
         private static readonly int MoveAnimator = Animator.StringToHash("move");
-        
+        private static readonly int Bad = Animator.StringToHash("Bad");
+        private static readonly int Good = Animator.StringToHash("Good");
+
         [Header("Player Scripts")]
         [SerializeField] private PlayerData playerData;
         
@@ -33,11 +36,13 @@ namespace Player
         [SerializeField] private AnimatorOverrideController mediumSickAnimator;
         [SerializeField] private AnimatorOverrideController verySickAnimator;
         [SerializeField] [Range(0f, 2f)] private float speedDownFallAniamtion;
+        [SerializeField] private Animator sparkAnimator;
         
 
 
         public void Start()
         {
+            
             _rb = GetComponent<Rigidbody2D>();
         }
     
@@ -61,11 +66,11 @@ namespace Player
             else if (currentMoveInput.x != 0)
             {
                 animator.SetBool(MoveAnimator,true); 
-                FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
-                Vector3 scale = transform.localScale;
-                scale.x = Mathf.Abs(scale.x) * Mathf.Sign(currentMoveInput.x);
-                transform.localScale = scale;
             }
+            FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Abs(scale.x) * Mathf.Sign(currentMoveInput.x);
+            transform.localScale = scale;
         }
 
         private void ChooseAnimationController(SickStates currentState)
@@ -134,9 +139,22 @@ namespace Player
             _rb.linearVelocityY = 0;
         }
 
-        public void GoDown()
+        public void GoDown(float playerMoveInExit)
         {
-            _rb.linearVelocityY = Vector2.down.y;
+            _rb.linearVelocityY = playerMoveInExit;
+        }
+
+        public void AnimateFoodEffect(IFood food)
+        {
+            int type = food.GetFoodType();
+            if (type >= 0)
+            {
+                sparkAnimator.SetTrigger(Bad);
+            }
+            else
+            {
+                sparkAnimator.SetTrigger(Good);
+            }
         }
     }
 }
