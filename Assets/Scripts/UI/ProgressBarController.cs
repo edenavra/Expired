@@ -57,13 +57,13 @@ public class ProgressBarController : MonoBehaviour
     {
         float playerProgress = Mathf.Clamp01((player.position.x - startX) / totalDistance);
         playerIcon.anchoredPosition = new Vector2(playerProgress * progressBar.rect.width, playerIcon.anchoredPosition.y);
-        playerProgressBar.fillAmount = playerProgress;
+        playerProgressBar.fillAmount = Mathf.Clamp01(playerProgress + 0.01f);
 
         if (moldIsActive)
         {
             float moldProgress = Mathf.Clamp01((mold.position.x - startX) / totalDistance);
             moldIcon.anchoredPosition = new Vector2(moldProgress * progressBar.rect.width, moldIcon.anchoredPosition.y);
-            moldProgressBar.fillAmount = moldProgress;
+            moldProgressBar.fillAmount = Mathf.Clamp01(moldProgress + 0.01f);
         }
         else
         {
