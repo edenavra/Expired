@@ -139,9 +139,9 @@ namespace Player
             _rb.linearVelocityY = 0;
         }
 
-        public void GoDown()
+        public void GoDown(float playerMoveInExit)
         {
-            _rb.linearVelocityY = Vector2.down.y;
+            _rb.linearVelocityY = playerMoveInExit;
         }
 
         public void AnimateFoodEffect(IFood food)
