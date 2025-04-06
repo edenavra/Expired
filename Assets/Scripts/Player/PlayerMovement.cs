@@ -66,11 +66,11 @@ namespace Player
             else if (currentMoveInput.x != 0)
             {
                 animator.SetBool(MoveAnimator,true); 
-                FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
-                Vector3 scale = transform.localScale;
-                scale.x = Mathf.Abs(scale.x) * Mathf.Sign(currentMoveInput.x);
-                transform.localScale = scale;
             }
+            FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
+            Vector3 scale = transform.localScale;
+            scale.x = Mathf.Abs(scale.x) * Mathf.Sign(currentMoveInput.x);
+            transform.localScale = scale;
         }
 
         private void ChooseAnimationController(SickStates currentState)
