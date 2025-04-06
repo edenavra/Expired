@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using DG.Tweening;
 using Enemies.Ovesh;
-using Microsoft.Unity.VisualStudio.Editor;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
 using Image = UnityEngine.UI.Image;
