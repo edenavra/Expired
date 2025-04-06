@@ -15,7 +15,7 @@ namespace UI
         {
             return screenText switch
             {
-                ScreenTexts.OveshGotPlayer => "תיזהר מהעובש! זה לא בריא :)",
+                ScreenTexts.OveshGotPlayer => "אוי לא! תצטרך להיות זריז יותר :)",
                 ScreenTexts.Victory => "You Won! Press enter to play again",
                 ScreenTexts.PlayerIsTooHeavy => "אכלת יותר מידי מאכלים עם עובש :)",
                 ScreenTexts.PlayerFall => "החלקת :)",

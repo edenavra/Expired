@@ -2653,6 +2653,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: efad3289f63ad4d88a1e65fc94e56519, type: 3}
+--- !u!114 &705151584 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4084056363659970119, guid: efad3289f63ad4d88a1e65fc94e56519, type: 3}
+  m_PrefabInstance: {fileID: 705151583}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 842647579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2295379de5e4488e9a4886106fe97037, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &736314322
 GameObject:
   m_ObjectHideFlags: 0
@@ -7444,6 +7455,10 @@ PrefabInstance:
       propertyPath: loseButton
       value: 
       objectReference: {fileID: 1915535665}
+    - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
+      propertyPath: oveshScript
+      value: 
+      objectReference: {fileID: 705151584}
     - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
       propertyPath: fadeDurationForMessage
       value: 1
