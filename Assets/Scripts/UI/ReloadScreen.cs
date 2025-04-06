@@ -125,8 +125,8 @@ namespace UI
             messageText.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
             lettering.DOFade(1f, fadeDurationForMessage).SetEase(fadeEaseForMessage);
             screen.DOFade(1f, fadeDurationForFinalImage).SetEase(fadeEaseForFinalImage);
-            button.image.DOFade(1f, fadeDurationForFinalImage)
-                .SetEase(fadeEaseForFinalImage)
+            button.image.DOFade(1f, fadeDurationForMessage)
+                .SetEase(fadeEaseForMessage)
                 .OnComplete(() => button.interactable = true);
         }
 

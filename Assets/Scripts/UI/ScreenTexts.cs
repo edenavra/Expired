@@ -16,10 +16,10 @@ namespace UI
             return screenText switch
             {
                 ScreenTexts.OveshGotPlayer => "אוי לא! תצטרך להיות זריז יותר :)",
-                ScreenTexts.Victory => "You Won! Press enter to play again",
+                ScreenTexts.Victory => "",
                 ScreenTexts.PlayerIsTooHeavy => "אכלת יותר מידי מאכלים עם עובש :)",
-                ScreenTexts.PlayerFall => "החלקת :)",
-                ScreenTexts.PlayerFlewTooHigh => "פגעת בתקרה :)",
+                ScreenTexts.PlayerFall => "אוי לא! תצטרך להיות זריז יותר :)",
+                ScreenTexts.PlayerFlewTooHigh => "עלה לך העובש לראש! :)",
                 _ => ""
             };
         }

@@ -1184,11 +1184,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 56.19
+      value: 54.79
       objectReference: {fileID: 0}
     - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.12
+      value: -0.15
       objectReference: {fileID: 0}
     - target: {fileID: 1030035611917216929, guid: 70074492350ea3d44a4f83aca759da8b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -15398,14 +15398,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1102285520}
     m_Modifications:
-    - target: {fileID: 1218139931222574186, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2065822577554808384, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3237724038012841240, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -15486,49 +15478,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4158785936496069481, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_Color.a
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
       propertyPath: oveshScript
       value: 
       objectReference: {fileID: 760105755}
-    - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: fadeDurationForMessage
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4246972893174336725, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: fadeDurationForFinalImage
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4664043448455125009, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5312015180193144057, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_Color.a
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6481184656097097738, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6761518919760070783, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8455016908183484302, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
       propertyPath: m_Name
       value: GameEnd
-      objectReference: {fileID: 0}
-    - target: {fileID: 8783713767795671895, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8819237169238101565, guid: 1bdd0f324be4547d89c079a18dfb11fe, type: 3}
-      propertyPath: m_fontColor.a
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

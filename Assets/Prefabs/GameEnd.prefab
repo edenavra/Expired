@@ -27,7 +27,7 @@ RectTransform:
   m_GameObject: {fileID: 86220493243645511}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 4, z: 1}
+  m_LocalScale: {x: 2.1, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3876018435373349351}
@@ -58,14 +58,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3846602606361263798, guid: b37040e5d1fe74fb0969d6a3aa27306f, type: 3}
+  m_Sprite: {fileID: 8416243949045666254, guid: c2da33cf1e0fe4109bf160635793c189, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -141,7 +141,7 @@ RectTransform:
   m_GameObject: {fileID: 1218139931222574186}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1820805417657644080}
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2512343702778741438, guid: c2bf49dada5ad42b39d8de1965d467e3, type: 3}
+  m_Sprite: {fileID: 1302723820812287101, guid: 67f9ac4e224f84a449a29faaba7fb0cf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -224,7 +224,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 6.16}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -63.31, y: -44.47}
+  m_AnchoredPosition: {x: -63.309998, y: -44.47}
   m_SizeDelta: {x: -531.12, y: -365.21}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9012817115296413308
@@ -380,7 +380,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -678,13 +678,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameLayers: {fileID: 11400000, guid: 81247452ed3ca4cc59a7f9afa7d4a87c, type: 2}
-  chosenBlurForScreen: 1.09
-  fadeEaseForScreen: 19
+  chosenBlurForScreen: 0.29
+  fadeEaseForScreen: 1
   fadeDurationForScreen: 1
   fadeEaseForMessage: 1
-  fadeDurationForMessage: 2
-  fadeEaseForFinalImage: 28
-  fadeDurationForFinalImage: 4
+  fadeDurationForMessage: 3
+  fadeEaseForFinalImage: 1
+  fadeDurationForFinalImage: 1
   blurMaterial: {fileID: 2100000, guid: 3d39fc6cb9fdb4702a81893d148d7eff, type: 2}
   loseMessage: {fileID: 8819237169238101565}
   winMessage: {fileID: 1134990925249894851}
@@ -696,6 +696,7 @@ MonoBehaviour:
   loseButton: {fileID: 546333794206001309}
   winObjects: {fileID: 1162456101209898170}
   loseObjects: {fileID: 4664043448455125009}
+  oveshScript: {fileID: 0}
 --- !u!1 &5098144489289749642
 GameObject:
   m_ObjectHideFlags: 0
@@ -846,8 +847,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 16777215
+  m_fontColor: {r: 1, g: 1, b: 1, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -966,7 +967,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
