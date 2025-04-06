@@ -16527,14 +16527,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4431667922999923842, guid: fbf38408161334aea95b2476baf5ef8b, type: 3}
-      propertyPath: m_Type
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4431667922999923842, guid: fbf38408161334aea95b2476baf5ef8b, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -4121575147444597833, guid: 3916f9e0d872f43a1bf90ca3db7887dc, type: 3}
     - target: {fileID: 7994928624563556392, guid: fbf38408161334aea95b2476baf5ef8b, type: 3}
       propertyPath: m_Name
       value: FoodBar
