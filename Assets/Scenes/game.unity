@@ -15881,6 +15881,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LowerBackground
       objectReference: {fileID: 0}
+    - target: {fileID: 8918534098444979289, guid: c74ba991e77cc4428a4779801ebbb9c2, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -15,6 +15,7 @@ public class ProgressBarController : MonoBehaviour
     [SerializeField] private Image playerProgressBar; 
     [SerializeField] private Image moldProgressBar;
     [SerializeField] private Image sliderBorder;
+    private int buffer = 20;
 
     private float startX;
     private float endX;
@@ -29,10 +30,10 @@ public class ProgressBarController : MonoBehaviour
         totalDistance = endX - startX;
 
         if (prizeIcon != null)
-            prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width - 30, prizeIcon.anchoredPosition.y);
+            prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width - buffer, prizeIcon.anchoredPosition.y);
 
         if (moldIcon != null)
-            moldIcon.anchoredPosition = new Vector2(30, moldIcon.anchoredPosition.y);
+            moldIcon.anchoredPosition = new Vector2(buffer, moldIcon.anchoredPosition.y);
 
         sliderBorder.rectTransform.sizeDelta = progressBar.sizeDelta;
         sliderBorder.rectTransform.anchoredPosition = progressBar.anchoredPosition;
@@ -66,7 +67,7 @@ public class ProgressBarController : MonoBehaviour
         }
         else
         {
-            moldIcon.anchoredPosition = new Vector2(30, moldIcon.anchoredPosition.y);
+            moldIcon.anchoredPosition = new Vector2(buffer, moldIcon.anchoredPosition.y);
             moldProgressBar.fillAmount = 0;
         }
     }
@@ -74,6 +75,6 @@ public class ProgressBarController : MonoBehaviour
     void LateUpdate()
     {
         if (prizeIcon != null)
-            prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width - 30, prizeIcon.anchoredPosition.y);
+            prizeIcon.anchoredPosition = new Vector2(progressBar.rect.width - buffer, prizeIcon.anchoredPosition.y);
     }
 }
