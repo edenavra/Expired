@@ -57,6 +57,7 @@ namespace UI
         private void LoadGame()
         {
             blurMaterial.SetFloat(Vector1Ccd8714A, 0f);
+            SoundManager.Instance.ResumeBackgroundMusic();
             if(GameManager.Instance.DidTutorial())
                 SceneManager.LoadScene(gameLayers.gameSceneNumber);
             else

@@ -9,6 +9,7 @@ namespace Food
         public void Activate(Func<int, SickStates> controlPlayerSickness)
         {
             //Maybe Animation in future 
+            SoundManager.Instance.PlaySound(SoundManager.SoundType.EatBad, transform);
             Destroy(gameObject);
             controlPlayerSickness.Invoke(+1);
         }

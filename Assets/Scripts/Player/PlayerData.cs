@@ -219,6 +219,16 @@ namespace Player
 
         private void FinishGame(ScreenTexts messageToRender)
         {
+            SoundManager.Instance.StopBackgroundMusic();
+            if (messageToRender == ScreenTexts.Victory)
+            {
+                SoundManager.Instance.PlaySound(SoundManager.SoundType.WinSpray, transform, false, 0f, 0.8f);
+                SoundManager.Instance.PlaySound(SoundManager.SoundType.WinClap, transform, false, 1.5f, 0.8f); // השהיה של 1.5 שניות
+            }
+            else
+            {
+                SoundManager.Instance.PlaySound(SoundManager.SoundType.Lose, transform);
+            }
             GameManager.Instance.LoadEndGame(messageToRender);
             OveshPool.Instance.HitOveshDrop();
             gameObject.SetActive(false);
