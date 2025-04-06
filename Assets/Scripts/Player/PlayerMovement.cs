@@ -42,7 +42,7 @@ namespace Player
 
         public void Start()
         {
-            
+            FacingDirection = 1;
             _rb = GetComponent<Rigidbody2D>();
         }
     
@@ -66,10 +66,12 @@ namespace Player
             else if (currentMoveInput.x != 0)
             {
                 animator.SetBool(MoveAnimator,true); 
+                FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
             }
-            FacingDirection = (int)Mathf.Sign(currentMoveInput.x);
+            
+            
             Vector3 scale = transform.localScale;
-            scale.x = Mathf.Abs(scale.x) * Mathf.Sign(currentMoveInput.x);
+            scale.x = Mathf.Abs(scale.x) * FacingDirection;
             transform.localScale = scale;
         }
 
@@ -112,7 +114,6 @@ namespace Player
 
         private void Move()
         {
-            
             currentMoveInput = Vector2.zero;
             if (Keyboard.current.leftArrowKey.isPressed)
             {
